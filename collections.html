@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collections | Kanchan Jewellers</title>
+  <meta name="description" content="See jewellery from Kanchan Jewellers, Navi Mumbai, and ask about any piece.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Rozha+One&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="name" href="index.html">Kanchan Jewellers</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="collections.html" aria-current="page">Collections</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="wrap top">
+      <h1>Collections</h1>
+      <p class="lead">See something you like? Ask us about it, or come and try it on at the shop.</p>
+      <div class="filters" role="group" aria-label="Show jewellery by type">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="gold" aria-pressed="false">Gold</button>
+        <button type="button" data-filter="diamond" aria-pressed="false">Diamond</button>
+        <button type="button" data-filter="silver" aria-pressed="false">Silver</button>
+        <button type="button" data-filter="bridal" aria-pressed="false">Bridal</button>
+      </div>
+      <p class="visually-hidden" id="count" role="status"></p>
+      <ul class="pieces">
+        <li data-type="gold">
+          <div class="photo "><span>Photo needed: gold piece 1</span></div>
+          <h2><mark>[gold piece 1: name]</mark></h2>
+          <a href="contact.html?piece=Gold%20piece%201">Ask about this piece</a>
+        </li>
+        <li data-type="diamond">
+          <div class="photo "><span>Photo needed: diamond piece 1</span></div>
+          <h2><mark>[diamond piece 1: name]</mark></h2>
+          <a href="contact.html?piece=Diamond%20piece%201">Ask about this piece</a>
+        </li>
+        <li data-type="silver">
+          <div class="photo "><span>Photo needed: silver piece 1</span></div>
+          <h2><mark>[silver piece 1: name]</mark></h2>
+          <a href="contact.html?piece=Silver%20piece%201">Ask about this piece</a>
+        </li>
+        <li data-type="bridal">
+          <div class="photo "><span>Photo needed: bridal piece 1</span></div>
+          <h2><mark>[bridal piece 1: name]</mark></h2>
+          <a href="contact.html?piece=Bridal%20piece%201">Ask about this piece</a>
+        </li>
+        <li data-type="gold">
+          <div class="photo "><span>Photo needed: gold piece 2</span></div>
+          <h2><mark>[gold piece 2: name]</mark></h2>
+          <a href="contact.html?piece=Gold%20piece%202">Ask about this piece</a>
+        </li>
+        <li data-type="diamond">
+          <div class="photo "><span>Photo needed: diamond piece 2</span></div>
+          <h2><mark>[diamond piece 2: name]</mark></h2>
+          <a href="contact.html?piece=Diamond%20piece%202">Ask about this piece</a>
+        </li>
+        <li data-type="silver">
+          <div class="photo "><span>Photo needed: silver piece 2</span></div>
+          <h2><mark>[silver piece 2: name]</mark></h2>
+          <a href="contact.html?piece=Silver%20piece%202">Ask about this piece</a>
+        </li>
+        <li data-type="bridal">
+          <div class="photo "><span>Photo needed: bridal piece 2</span></div>
+          <h2><mark>[bridal piece 2: name]</mark></h2>
+          <a href="contact.html?piece=Bridal%20piece%202">Ask about this piece</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <p class="name">Kanchan Jewellers</p>
+      <p><mark>[shop address]</mark><br>Navi Mumbai</p>
+    </div>
+    <div>
+      <h2>Opening hours</h2>
+      <p><mark>[days and times]</mark></p>
+    </div>
+    <div>
+      <h2>Talk to us</h2>
+      <p><mark>[phone number]</mark><br><mark>[Instagram link]</mark></p>
+    </div>
+  </footer>
+</body>
+</html>

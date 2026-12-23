@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Kanchan Jewellers</title>
+  <meta name="description" content="Send an enquiry to Kanchan Jewellers in Navi Mumbai, or find the address and opening hours.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Rozha+One&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="name" href="index.html">Kanchan Jewellers</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="collections.html">Collections</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="wrap contact top">
+      <div>
+        <h1>Contact us</h1>
+        <p class="lead">Tell us what you are looking for. The form opens WhatsApp with your message ready to send.</p>
+        <dl>
+          <dt>Shop</dt><dd><mark>[full address]</mark></dd>
+          <dt>Hours</dt><dd><mark>[days and times]</mark></dd>
+          <dt>Phone</dt><dd><mark>[phone number]</mark></dd>
+          <dt>Map</dt><dd><mark>[Google Maps link]</mark></dd>
+        </dl>
+      </div>
+      <form id="enquiry" class="slip">
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" required>
+        <label for="looking">What are you looking for?</label>
+        <select id="looking" name="looking">
+          <option>Just looking</option>
+          <option>Gold</option>
+          <option>Diamond</option>
+          <option>Silver</option>
+          <option>Bridal</option>
+          <option>Something else</option>
+        </select>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <button class="button" type="submit">Open WhatsApp</button>
+        <p id="form-note" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <p class="name">Kanchan Jewellers</p>
+      <p><mark>[shop address]</mark><br>Navi Mumbai</p>
+    </div>
+    <div>
+      <h2>Opening hours</h2>
+      <p><mark>[days and times]</mark></p>
+    </div>
+    <div>
+      <h2>Talk to us</h2>
+      <p><mark>[phone number]</mark><br><mark>[Instagram link]</mark></p>
+    </div>
+  </footer>
+</body>
+</html>

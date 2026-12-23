@@ -1,0 +1,157 @@
+/* Kanchan Jewellers
+   Idea: jewellers in India hand over gold wrapped in thin pink paper.
+   The page is that paper, with maroon ink and a little gold. */
+
+:root {
+  --paper: #f8dfe3;
+  --fold: #efc4cc;
+  --white: #fffafa;
+  --ink: #4a0f20;
+  --soft: #7b3a49;
+  --gold: #b07d1e;
+  --display: "Rozha One", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 Mukta, Arial, sans-serif;
+}
+
+h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0 0 1rem; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 7vw, 5.5rem); }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+p { margin: 0 0 1.25rem; max-width: 60ch; }
+a { color: inherit; text-underline-offset: 0.2em; }
+ul { list-style: none; margin: 0; padding: 0; }
+.lead { font-size: 1.3rem; }
+
+/* text still to come from the owner: remove before publishing */
+mark { background: #ffe45c; color: #222222; padding: 0 0.25em; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: clamp(3.5rem, 8vw, 7rem) clamp(1.25rem, 4vw, 3rem); }
+.top { padding-top: clamp(2rem, 5vw, 4.5rem); }
+
+/* ---------- Links and buttons ---------- */
+.button {
+  display: inline-block;
+  min-height: 48px;
+  padding: 0.7rem 1.5rem;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--white);
+  font: 600 1.05rem/1.3 Mukta, Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.button.plain { background: transparent; color: var(--ink); }
+.button:hover { background: var(--white); color: var(--ink); }
+.button:active { transform: scale(0.97); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 5; background: var(--white); padding: 0.75rem 1rem; }
+.skip:focus { top: 1rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Header ---------- */
+.site-header { max-width: 1200px; margin: 0 auto; padding: 1.25rem clamp(1.25rem, 4vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; }
+.name { font-family: var(--display); font-size: 1.6rem; line-height: 1.2; text-decoration: none; }
+nav ul { display: flex; gap: 1.75rem; }
+nav a { display: block; padding: 0.6rem 0; text-decoration: none; border-bottom: 2px solid transparent; }
+nav a:hover, nav a[aria-current] { border-color: var(--gold); }
+.menu-button { display: none; }
+
+/* ---------- Photos ---------- */
+.photo { display: grid; place-items: center; aspect-ratio: 1; background: var(--fold); color: var(--ink); text-align: center; padding: 1rem; font-size: 1rem; }
+.photo.tall { aspect-ratio: 4 / 5; }
+img { display: block; width: 100%; height: auto; }
+img.photo { padding: 0; object-fit: cover; }
+
+/* ---------- Home ---------- */
+.hero { max-width: 1200px; margin: 0 auto; padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 0; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+
+/* two paper flaps open once when the page loads and show the jewellery */
+.parcel { position: relative; padding: 0 clamp(1rem, 4vw, 3.25rem); perspective: 2400px; }
+.parcel .photo { max-height: 74vh; width: 100%; }
+.flap { position: absolute; top: 0; bottom: 0; width: calc(50% - clamp(1rem, 4vw, 3.25rem)); background: linear-gradient(100deg, #fdeef0, #f3cdd4 55%, #e9b4be); }
+.flap.left { left: clamp(1rem, 4vw, 3.25rem); transform-origin: left; transform: rotateY(-104deg); clip-path: polygon(0 0, 100% 5%, 100% 95%, 0 100%); }
+.flap.right { right: clamp(1rem, 4vw, 3.25rem); transform-origin: right; transform: rotateY(104deg); clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 95%); }
+@media (prefers-reduced-motion: no-preference) {
+  .flap { animation: open-left 1.3s 0.35s cubic-bezier(0.65, 0, 0.2, 1) backwards; }
+  .flap.right { animation-name: open-right; }
+}
+@keyframes open-left { from { transform: rotateY(0deg); } }
+@keyframes open-right { from { transform: rotateY(0deg); } }
+
+.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 1.25rem; }
+.shelf a { display: block; text-decoration: none; }
+.label { display: block; padding: 0.7rem 0; font-size: 1.25rem; font-weight: 600; }
+.shelf a:hover .label { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+
+.band { background: var(--ink); color: var(--white); }
+.split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem 4rem; }
+.reasons li { padding: 1.1rem 0; border-top: 1px solid #a8707e; font-size: 1.3rem; }
+.reasons li:last-child { border-bottom: 1px solid #a8707e; }
+
+.visit { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.visit > .photo:not(.tall) { aspect-ratio: 4 / 3; }
+
+/* ---------- About ---------- */
+.inside { display: grid; grid-template-columns: 1.9fr 1fr; gap: 1.25rem; }
+.inside .photo { aspect-ratio: auto; min-height: 24rem; }
+
+/* ---------- Collections ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 2rem 0; }
+.filters button { min-height: 46px; padding: 0.4rem 1.2rem; border: 2px solid var(--ink); background: transparent; color: var(--ink); font: 600 1.05rem Mukta, Arial, sans-serif; cursor: pointer; }
+.filters button:hover { background: var(--white); }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2.5rem 1.25rem; }
+.pieces li[hidden] { display: none; }
+.pieces h2 { font: 600 1.2rem/1.4 Mukta, Arial, sans-serif; margin: 0.8rem 0 0.2rem; }
+.pieces a { display: inline-block; padding: 0.5rem 0; }
+
+/* ---------- Contact ---------- */
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem 1.5rem; margin: 2rem 0 0; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+.slip { background: var(--white); padding: clamp(1.5rem, 4vw, 2.75rem); display: grid; }
+.slip label { font-weight: 600; margin-bottom: 0.3rem; }
+.slip input, .slip select, .slip textarea { width: 100%; min-height: 48px; padding: 0.65rem 0.8rem; margin-bottom: 1.25rem; border: 1px solid var(--soft); border-radius: 0; background: #ffffff; color: var(--ink); font: inherit; }
+.slip textarea { resize: vertical; }
+.slip .button:hover { background: var(--paper); }
+#form-note { margin: 1rem 0 0; }
+
+/* ---------- Footer ---------- */
+footer { background: var(--fold); }
+footer { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2rem; padding: 3rem max(clamp(1.25rem, 4vw, 3rem), calc((100% - 1200px) / 2 + 3rem)); }
+footer h2 { font: 600 1.125rem/1.6 Mukta, Arial, sans-serif; margin: 0; }
+footer p { margin-bottom: 0.4rem; }
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 900px) {
+  .shelf { grid-template-columns: 1fr 1fr; }
+  .contact, .split { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .hero, .visit, .inside, footer { grid-template-columns: 1fr; }
+  .inside .photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .hero { overflow: clip; }
+  .site-header { column-gap: 0.75rem; }
+  .site-header .name { font-size: 1.45rem; }
+  .menu-button { display: block; min-height: 46px; padding: 0.4rem 1.1rem; border: 2px solid var(--ink); background: transparent; color: var(--ink); font: 600 1.05rem Mukta, Arial, sans-serif; }
+  nav { flex-basis: 100%; }
+  .js nav:not(.open) { display: none; }
+  nav ul { flex-direction: column; gap: 0; }
+  nav a { padding: 0.8rem 0; border-bottom: 1px solid var(--fold); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
