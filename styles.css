@@ -1,6 +1,6 @@
 /* Kanchan Jewellers
-   Idea: jewellers in India hand over gold wrapped in thin pink paper.
-   The page is that paper, with maroon ink and a little gold. */
+   Idea: jewellers often wrap gold in thin pink paper. The page is that
+   paper, with the dark maroon and gold used in the shop's own videos. */
 
 :root {
   --paper: #f8dfe3;
@@ -30,9 +30,6 @@ a { color: inherit; text-underline-offset: 0.2em; }
 ul { list-style: none; margin: 0; padding: 0; }
 .lead { font-size: 1.3rem; }
 
-/* text still to come from the owner: remove before publishing */
-mark { background: #ffe45c; color: #222222; padding: 0 0.25em; }
-
 .wrap { max-width: 1200px; margin: 0 auto; padding: clamp(3.5rem, 8vw, 7rem) clamp(1.25rem, 4vw, 3rem); }
 .top { padding-top: clamp(2rem, 5vw, 4.5rem); }
 
@@ -60,24 +57,22 @@ mark { background: #ffe45c; color: #222222; padding: 0 0.25em; }
 
 /* ---------- Header ---------- */
 .site-header { max-width: 1200px; margin: 0 auto; padding: 1.25rem clamp(1.25rem, 4vw, 3rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; }
-.name { font-family: var(--display); font-size: 1.6rem; line-height: 1.2; text-decoration: none; }
+.name { display: flex; align-items: center; gap: 0.7rem; font-family: var(--display); font-size: 1.6rem; line-height: 1.2; text-decoration: none; }
+.name img { width: 58px; }
 nav ul { display: flex; gap: 1.75rem; }
 nav a { display: block; padding: 0.6rem 0; text-decoration: none; border-bottom: 2px solid transparent; }
 nav a:hover, nav a[aria-current] { border-color: var(--gold); }
 .menu-button { display: none; }
 
 /* ---------- Photos ---------- */
-.photo { display: grid; place-items: center; aspect-ratio: 1; background: var(--fold); color: var(--ink); text-align: center; padding: 1rem; font-size: 1rem; }
-.photo.tall { aspect-ratio: 4 / 5; }
 img { display: block; width: 100%; height: auto; }
-img.photo { padding: 0; object-fit: cover; }
 
 /* ---------- Home ---------- */
 .hero { max-width: 1200px; margin: 0 auto; padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 0; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
 
 /* two paper flaps open once when the page loads and show the jewellery */
 .parcel { position: relative; padding: 0 clamp(1rem, 4vw, 3.25rem); perspective: 2400px; }
-.parcel .photo { max-height: 74vh; width: 100%; }
+.parcel .photo { max-height: 74vh; object-fit: cover; }
 .flap { position: absolute; top: 0; bottom: 0; width: calc(50% - clamp(1rem, 4vw, 3.25rem)); background: linear-gradient(100deg, #fdeef0, #f3cdd4 55%, #e9b4be); }
 .flap.left { left: clamp(1rem, 4vw, 3.25rem); transform-origin: left; transform: rotateY(-104deg); clip-path: polygon(0 0, 100% 5%, 100% 95%, 0 100%); }
 .flap.right { right: clamp(1rem, 4vw, 3.25rem); transform-origin: right; transform: rotateY(104deg); clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 95%); }
@@ -88,20 +83,30 @@ img.photo { padding: 0; object-fit: cover; }
 @keyframes open-left { from { transform: rotateY(0deg); } }
 @keyframes open-right { from { transform: rotateY(0deg); } }
 
-.types { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 1.25rem; }
-.types a { display: block; padding: 1.4rem 0; border-top: 1px solid var(--soft); font: 400 clamp(1.4rem, 2.6vw, 2.1rem)/1.2 var(--display); text-decoration: none; }
-.types a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+.shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 1.25rem; }
+.shelf a { display: block; text-decoration: none; }
+.label { display: block; padding: 0.7rem 0; font-size: 1.25rem; font-weight: 600; }
+.shelf a:hover .label { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
 
 .band { background: var(--ink); color: var(--white); }
 .split { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem 4rem; }
 .reasons li { padding: 1.1rem 0; border-top: 1px solid #a8707e; font-size: 1.3rem; }
 .reasons li:last-child { border-bottom: 1px solid #a8707e; }
 
+.visit { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.visit > .photo { max-height: 34rem; object-fit: cover; }
+
 /* ---------- Collections ---------- */
-.rows { margin-top: 3rem; }
-.rows li { display: grid; grid-template-columns: 1.3fr 1.2fr auto; align-items: center; gap: 0.75rem 2rem; padding: 1.75rem 0; border-top: 1px solid var(--soft); }
-.rows li:last-child { border-bottom: 1px solid var(--soft); }
-.rows h2, .rows p { margin: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 2rem 0; }
+.filters button { min-height: 46px; padding: 0.4rem 1.2rem; border: 2px solid var(--ink); background: transparent; color: var(--ink); font: 600 1.05rem Mukta, Arial, sans-serif; cursor: pointer; }
+.filters button:hover { background: var(--white); }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2.5rem 1.25rem; }
+.pieces li[hidden] { display: none; }
+.pieces h2 { font: 600 1.2rem/1.4 Mukta, Arial, sans-serif; margin: 0.8rem 0 0.2rem; }
+.pieces a { display: inline-block; padding: 0.5rem 0; }
+
+.more { margin-top: 3rem; }
 
 /* ---------- Contact ---------- */
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
@@ -123,15 +128,15 @@ footer p { margin-bottom: 0.4rem; }
 
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 900px) {
-  .types { grid-template-columns: 1fr 1fr; }
+  .shelf { grid-template-columns: 1fr 1fr; }
   .contact, .split { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
-  .hero, .rows li, footer { grid-template-columns: 1fr; }
-  .rows .button { justify-self: start; }
+  .hero, .visit, footer { grid-template-columns: 1fr; }
   .hero { overflow: clip; }
   .site-header { column-gap: 0.75rem; }
-  .site-header .name { font-size: 1.45rem; }
+  .site-header .name { font-size: 1.3rem; gap: 0.5rem; }
+  .name img { width: 46px; }
   .menu-button { display: block; min-height: 46px; padding: 0.4rem 1.1rem; border: 2px solid var(--ink); background: transparent; color: var(--ink); font: 600 1.05rem Mukta, Arial, sans-serif; }
   nav { flex-basis: 100%; }
   .js nav:not(.open) { display: none; }
@@ -141,4 +146,11 @@ footer p { margin-bottom: 0.4rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+/* long names and addresses must fit small phones */
+.wrap > *, dl > *, form > * { min-width: 0; }
+dd, footer p { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  dd br:not(.keep, :last-of-type), .visit p br, footer div:first-child br { display: none; }
 }

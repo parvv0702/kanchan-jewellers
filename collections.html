@@ -6,13 +6,14 @@
   <title>Collections | Kanchan Jewellers</title>
   <meta name="description" content="See jewellery from Kanchan Jewellers, Navi Mumbai, and ask about any piece.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Rozha+One&display=swap">
+  <link rel="icon" href="images/logo.webp">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="name" href="index.html">Kanchan Jewellers</a>
+    <a class="name" href="index.html"><img src="images/logo.webp" width="240" height="240" alt="">Kanchan Jewellers</a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Main">
       <ul>
@@ -27,54 +28,125 @@
   <main id="main">
     <section class="wrap top">
       <h1>Collections</h1>
-      <p class="lead">See something you like? Ask us about it, or come and try it on at the shop.</p>
-      <ul class="rows">
-        <li>
-          <h2>Necklace sets</h2>
-          <p>A necklace with matching earrings.</p>
-          <a class="button plain" href="contact.html?looking=Necklace%20sets" aria-label="Ask about necklace sets">Ask about these</a>
+      <p class="lead">A few pieces from the shop. See something you like? Ask us about it, or come and try it on.</p>
+      <div class="filters" role="group" aria-label="Show jewellery by type">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="mangalsutra" aria-pressed="false">Mangalsutra</button>
+        <button type="button" data-filter="necklaces" aria-pressed="false">Necklaces</button>
+        <button type="button" data-filter="pendants" aria-pressed="false">Pendants</button>
+        <button type="button" data-filter="rings" aria-pressed="false">Rings</button>
+        <button type="button" data-filter="earrings" aria-pressed="false">Earrings</button>
+        <button type="button" data-filter="bracelets" aria-pressed="false">Bracelets</button>
+      </div>
+      <p id="count" role="status"></p>
+      <ul class="pieces">
+        <li data-type="mangalsutra">
+          <img class="photo" src="images/mangalsutra-1.webp" width="640" height="640" alt="Mangalsutra with round gold pendant" loading="lazy">
+          <h2>Mangalsutra with round gold pendant</h2>
+          <a href="contact.html?looking=Mangalsutra&amp;piece=Mangalsutra%20with%20round%20gold%20pendant" aria-label="Ask about Mangalsutra with round gold pendant">Ask about this piece</a>
         </li>
-        <li>
-          <h2>Pendant sets</h2>
-          <p>A pendant with matching earrings.</p>
-          <a class="button plain" href="contact.html?looking=Pendant%20sets" aria-label="Ask about pendant sets">Ask about these</a>
+        <li data-type="necklaces">
+          <img class="photo" src="images/necklace-1.webp" width="640" height="640" alt="Diamond necklace with green stones" loading="lazy">
+          <h2>Diamond necklace with green stones</h2>
+          <a href="contact.html?looking=Necklaces&amp;piece=Diamond%20necklace%20with%20green%20stones" aria-label="Ask about Diamond necklace with green stones">Ask about this piece</a>
         </li>
-        <li>
-          <h2>Rings</h2>
-          <p>For every day, or for the big day.</p>
-          <a class="button plain" href="contact.html?looking=Rings" aria-label="Ask about rings">Ask about these</a>
+        <li data-type="rings">
+          <img class="photo" src="images/ring-1.webp" width="560" height="560" alt="Diamond ring with flower setting" loading="lazy">
+          <h2>Diamond ring with flower setting</h2>
+          <a href="contact.html?looking=Rings&amp;piece=Diamond%20ring%20with%20flower%20setting" aria-label="Ask about Diamond ring with flower setting">Ask about this piece</a>
         </li>
-        <li>
-          <h2>Earrings</h2>
-          <p>From small studs to long drops.</p>
-          <a class="button plain" href="contact.html?looking=Earrings" aria-label="Ask about earrings">Ask about these</a>
+        <li data-type="earrings">
+          <img class="photo" src="images/earrings-1.webp" width="640" height="640" alt="Red stone studs" loading="lazy">
+          <h2>Red stone studs</h2>
+          <a href="contact.html?looking=Earrings&amp;piece=Red%20stone%20studs" aria-label="Ask about Red stone studs">Ask about this piece</a>
         </li>
-        <li>
-          <h2>Bangles</h2>
-          <p>Worn alone or stacked together.</p>
-          <a class="button plain" href="contact.html?looking=Bangles" aria-label="Ask about bangles">Ask about these</a>
+        <li data-type="pendants">
+          <img class="photo" src="images/pendant-1.webp" width="640" height="628" alt="Leaf branch pendant" loading="lazy">
+          <h2>Leaf branch pendant</h2>
+          <a href="contact.html?looking=Pendants&amp;piece=Leaf%20branch%20pendant" aria-label="Ask about Leaf branch pendant">Ask about this piece</a>
         </li>
-        <li>
-          <h2>Bracelets</h2>
-          <p>Including the Pyramid Link in gold.</p>
-          <a class="button plain" href="contact.html?looking=Bracelets" aria-label="Ask about bracelets">Ask about these</a>
+        <li data-type="bracelets">
+          <img class="photo" src="images/bracelet-1.webp" width="640" height="640" alt="Gold bracelet with leopard design" loading="lazy">
+          <h2>Gold bracelet with leopard design</h2>
+          <a href="contact.html?looking=Bracelets&amp;piece=Gold%20bracelet%20with%20leopard%20design" aria-label="Ask about Gold bracelet with leopard design">Ask about this piece</a>
+        </li>
+        <li data-type="necklaces">
+          <img class="photo" src="images/necklace-2.webp" width="480" height="480" alt="Gold necklace set with green and white stones" loading="lazy">
+          <h2>Gold necklace set with green and white stones</h2>
+          <a href="contact.html?looking=Necklaces&amp;piece=Gold%20necklace%20set%20with%20green%20and%20white%20stones" aria-label="Ask about Gold necklace set with green and white stones">Ask about this piece</a>
+        </li>
+        <li data-type="mangalsutra">
+          <img class="photo" src="images/mangalsutra-2.webp" width="640" height="640" alt="Black bead mangalsutra designs" loading="lazy">
+          <h2>Black bead mangalsutra designs</h2>
+          <a href="contact.html?looking=Mangalsutra&amp;piece=Black%20bead%20mangalsutra%20designs" aria-label="Ask about Black bead mangalsutra designs">Ask about this piece</a>
+        </li>
+        <li data-type="earrings">
+          <img class="photo" src="images/earrings-2.webp" width="640" height="640" alt="Green stone earrings" loading="lazy">
+          <h2>Green stone earrings</h2>
+          <a href="contact.html?looking=Earrings&amp;piece=Green%20stone%20earrings" aria-label="Ask about Green stone earrings">Ask about this piece</a>
+        </li>
+        <li data-type="rings">
+          <img class="photo" src="images/ring-2.webp" width="560" height="560" alt="Diamond ring with pear shape setting" loading="lazy">
+          <h2>Diamond ring with pear shape setting</h2>
+          <a href="contact.html?looking=Rings&amp;piece=Diamond%20ring%20with%20pear%20shape%20setting" aria-label="Ask about Diamond ring with pear shape setting">Ask about this piece</a>
+        </li>
+        <li data-type="pendants">
+          <img class="photo" src="images/pendant-2.webp" width="640" height="634" alt="Long gold pendant with stone line" loading="lazy">
+          <h2>Long gold pendant with stone line</h2>
+          <a href="contact.html?looking=Pendants&amp;piece=Long%20gold%20pendant%20with%20stone%20line" aria-label="Ask about Long gold pendant with stone line">Ask about this piece</a>
+        </li>
+        <li data-type="necklaces">
+          <img class="photo" src="images/necklace-3.webp" width="640" height="640" alt="Long gold necklace with peacock pendant" loading="lazy">
+          <h2>Long gold necklace with peacock pendant</h2>
+          <a href="contact.html?looking=Necklaces&amp;piece=Long%20gold%20necklace%20with%20peacock%20pendant" aria-label="Ask about Long gold necklace with peacock pendant">Ask about this piece</a>
+        </li>
+        <li data-type="earrings">
+          <img class="photo" src="images/earrings-3.webp" width="640" height="640" alt="Crescent earrings" loading="lazy">
+          <h2>Crescent earrings</h2>
+          <a href="contact.html?looking=Earrings&amp;piece=Crescent%20earrings" aria-label="Ask about Crescent earrings">Ask about this piece</a>
+        </li>
+        <li data-type="mangalsutra">
+          <img class="photo" src="images/mangalsutra-3.webp" width="640" height="640" alt="Mangalsutra with coloured beads" loading="lazy">
+          <h2>Mangalsutra with coloured beads</h2>
+          <a href="contact.html?looking=Mangalsutra&amp;piece=Mangalsutra%20with%20coloured%20beads" aria-label="Ask about Mangalsutra with coloured beads">Ask about this piece</a>
+        </li>
+        <li data-type="pendants">
+          <img class="photo" src="images/pendant-3.webp" width="640" height="635" alt="Flower chain with drop pendant" loading="lazy">
+          <h2>Flower chain with drop pendant</h2>
+          <a href="contact.html?looking=Pendants&amp;piece=Flower%20chain%20with%20drop%20pendant" aria-label="Ask about Flower chain with drop pendant">Ask about this piece</a>
+        </li>
+        <li data-type="rings">
+          <img class="photo" src="images/ring-3.webp" width="560" height="560" alt="Diamond ring with sunburst setting" loading="lazy">
+          <h2>Diamond ring with sunburst setting</h2>
+          <a href="contact.html?looking=Rings&amp;piece=Diamond%20ring%20with%20sunburst%20setting" aria-label="Ask about Diamond ring with sunburst setting">Ask about this piece</a>
+        </li>
+        <li data-type="earrings">
+          <img class="photo" src="images/earrings-4.webp" width="640" height="640" alt="Diamond drop earrings with green stones" loading="lazy">
+          <h2>Diamond drop earrings with green stones</h2>
+          <a href="contact.html?looking=Earrings&amp;piece=Diamond%20drop%20earrings%20with%20green%20stones" aria-label="Ask about Diamond drop earrings with green stones">Ask about this piece</a>
+        </li>
+        <li data-type="bracelets">
+          <img class="photo" src="images/bracelet-2.webp" width="640" height="640" alt="Broad gold bracelet" loading="lazy">
+          <h2>Broad gold bracelet</h2>
+          <a href="contact.html?looking=Bracelets&amp;piece=Broad%20gold%20bracelet" aria-label="Ask about Broad gold bracelet">Ask about this piece</a>
         </li>
       </ul>
+      <p class="more">We also keep chains and silver jewellery. Designs and availability change, so please ask us before you visit for one piece.</p>
     </section>
   </main>
 
   <footer>
     <div>
       <p class="name">Kanchan Jewellers</p>
-      <p><mark>[shop address]</mark><br>Navi Mumbai</p>
+      <p>Shop no. 9/10, Channel Tower, Plot no. 75, <br>Vashi Kopar Khairane Road, near Gulab Sons Dairy, <br>Sector 18, Kopar Khairane, Navi Mumbai 400709</p>
     </div>
     <div>
-      <h2>Opening hours</h2>
-      <p><mark>[days and times]</mark></p>
+      <h2>Call us</h2>
+      <p><a href="tel:+917877341102">+91 78773 41102</a><br class="keep"><a href="tel:+918779413769">+91 87794 13769</a></p>
     </div>
     <div>
-      <h2>Talk to us</h2>
-      <p><mark>[phone number]</mark><br><mark>[Instagram link]</mark></p>
+      <h2>Follow us</h2>
+      <p><a href="https://www.instagram.com/kanchanjewellers_koparkhairane/">Instagram</a></p>
     </div>
   </footer>
 </body>
