@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kanchan Jewellers | Jewellery shop in Navi Mumbai</title>
   <meta name="description" content="Kanchan Jewellers is a jewellery shop in Navi Mumbai. See the collections and send an enquiry.">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Rozha+One&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600&display=swap">
   <link rel="icon" href="images/logo.webp">
   <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#17181a">
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header glass">
     <a class="name" href="index.html"><img src="images/logo.webp" width="240" height="240" alt="">Kanchan Jewellers</a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Main">
@@ -27,48 +28,97 @@
 
   <main id="main">
     <section class="hero">
-      <div class="hero-text">
+      <video class="hero-film" poster="images/necklace.webp" width="720" height="1200" autoplay muted loop playsinline aria-label="A long gold necklace with green and red stones, from the shop's own video">
+        <source src="images/necklace.mp4" type="video/mp4">
+      </video>
+      <div class="glass hero-text">
         <h1>Kanchan means gold.</h1>
-        <p class="lead">Kanchan Jewellers is a gold, silver and diamond jewellery shop in Kopar Khairane, Navi Mumbai. Since 2001.</p>
-        <p class="actions"><a class="button" href="collections.html">See the collections</a> <a class="button plain" href="contact.html">Send an enquiry</a></p>
+        <p class="lead">Gold, silver and diamond jewellery in Kopar Khairane, Navi Mumbai. Since 2001.</p>
+        <p class="actions"><a class="button" href="collections.html">See the collections</a> <a class="button clear" href="contact.html">Send an enquiry</a></p>
       </div>
-      <div class="parcel">
-        <img class="photo" src="images/hero.webp" width="720" height="900" alt="Gold earrings and necklace with red and green stones on dark stone">
-        <i class="flap left"></i><i class="flap right"></i>
-      </div>
+      <button class="film-button" type="button" hidden>Pause video</button>
     </section>
 
     <section class="wrap">
       <h2>Collections</h2>
-      <ul class="shelf">
-        <li><a href="collections.html#mangalsutra"><img class="photo" src="images/mangalsutra-1.webp" width="640" height="640" alt="" loading="lazy"><span class="label">Mangalsutra</span></a></li>
-        <li><a href="collections.html#necklaces"><img class="photo" src="images/necklace-1.webp" width="640" height="640" alt="" loading="lazy"><span class="label">Necklaces</span></a></li>
-        <li><a href="collections.html#pendants"><img class="photo" src="images/pendant-1.webp" width="640" height="628" alt="" loading="lazy"><span class="label">Pendants</span></a></li>
-        <li><a href="collections.html#rings"><img class="photo" src="images/ring-1.webp" width="560" height="560" alt="" loading="lazy"><span class="label">Rings</span></a></li>
-        <li><a href="collections.html#earrings"><img class="photo" src="images/earrings-1.webp" width="640" height="640" alt="" loading="lazy"><span class="label">Earrings</span></a></li>
-        <li><a href="collections.html#bracelets"><img class="photo" src="images/bracelet-1.webp" width="640" height="640" alt="" loading="lazy"><span class="label">Bracelets</span></a></li>
+      <ul class="stack">
+        <li class="sheet">
+          <img src="images/mangalsutra-1.webp" width="640" height="640" alt="" class="glow" loading="lazy">
+          <img src="images/mangalsutra-1.webp" width="640" height="640" alt="Mangalsutra from the shop" loading="lazy">
+          <div class="glass caption">
+            <h3>Mangalsutra</h3>
+            <p>Black beads and gold, from light daily designs to long traditional ones.</p>
+            <a class="button" href="collections.html#mangalsutra">See mangalsutra</a>
+          </div>
+        </li>
+        <li class="sheet">
+          <img src="images/necklace-1.webp" width="640" height="640" alt="" class="glow" loading="lazy">
+          <img src="images/necklace-1.webp" width="640" height="640" alt="Necklaces from the shop" loading="lazy">
+          <div class="glass caption">
+            <h3>Necklaces</h3>
+            <p>Gold sets with coloured stones, and diamond necklaces for the big day.</p>
+            <a class="button" href="collections.html#necklaces">See necklaces</a>
+          </div>
+        </li>
+        <li class="sheet">
+          <img src="images/pendant-3.webp" width="640" height="640" alt="" class="glow" loading="lazy">
+          <img src="images/pendant-3.webp" width="640" height="640" alt="Pendants from the shop" loading="lazy">
+          <div class="glass caption">
+            <h3>Pendants</h3>
+            <p>Small pieces on fine chains, easy to wear every day.</p>
+            <a class="button" href="collections.html#pendants">See pendants</a>
+          </div>
+        </li>
+        <li class="sheet">
+          <img src="images/ring-1.webp" width="560" height="560" alt="" class="glow" loading="lazy">
+          <img src="images/ring-1.webp" width="560" height="560" alt="Rings from the shop" loading="lazy">
+          <div class="glass caption">
+            <h3>Rings</h3>
+            <p>Diamond rings with IGI certificates.</p>
+            <a class="button" href="collections.html#rings">See rings</a>
+          </div>
+        </li>
+        <li class="sheet">
+          <img src="images/earrings-1.webp" width="640" height="640" alt="" class="glow" loading="lazy">
+          <img src="images/earrings-1.webp" width="640" height="640" alt="Earrings from the shop" loading="lazy">
+          <div class="glass caption">
+            <h3>Earrings</h3>
+            <p>Studs, crescents and long drops.</p>
+            <a class="button" href="collections.html#earrings">See earrings</a>
+          </div>
+        </li>
+        <li class="sheet">
+          <img src="images/bracelet-1.webp" width="640" height="640" alt="" class="glow" loading="lazy">
+          <img src="images/bracelet-1.webp" width="640" height="640" alt="Bracelets from the shop" loading="lazy">
+          <div class="glass caption">
+            <h3>Bracelets</h3>
+            <p>Broad gold bracelets with detailed work.</p>
+            <a class="button" href="collections.html#bracelets">See bracelets</a>
+          </div>
+        </li>
       </ul>
     </section>
 
-    <section class="band">
-      <div class="wrap split">
-        <h2>In the shop</h2>
-        <ul class="reasons">
-          <li>Separate counters for mangalsutra, diamond, silver, earrings and chains</li>
-          <li>Diamond jewellery with IGI certificates</li>
-          <li>People to help you compare designs before you choose</li>
-        </ul>
+    <section class="wrap closer">
+      <div>
+        <h2>Look closer</h2>
+        <p class="lead">Good jewellery is in the small work. Move the glass over the earrings to see the beads, stones and enamel.</p>
+        <a class="button clear" href="collections.html#earrings">See earrings</a>
+      </div>
+      <div class="loupe-photo">
+        <img src="images/earrings-set.webp" width="720" height="900" alt="Gold earrings with red and green stones, lying on dark stone" loading="lazy">
+        <span class="loupe" aria-hidden="true"></span>
       </div>
     </section>
 
     <section class="wrap visit">
-      <div>
+      <img src="images/shop-sign.webp" width="720" height="540" alt="The Kanchan Jewellers shop sign in Marathi, decorated with flowers" loading="lazy">
+      <div class="glass visit-text">
         <h2>Visit the shop</h2>
-        <p>Shop no. 9/10, Channel Tower, Plot no. 75, <br>Vashi Kopar Khairane Road, near Gulab Sons Dairy, <br>Sector 18, Kopar Khairane, Navi Mumbai 400709</p>
+        <p>Shop no. 9/10, Channel Tower, Plot no. 75, Vashi Kopar Khairane Road, near Gulab Sons Dairy, Sector 18, Kopar Khairane, Navi Mumbai 400709</p>
         <p>Call or WhatsApp us for today's opening hours.</p>
-        <p class="actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Kanchan+Jewellers+Sector+18+Kopar+Khairane+Navi+Mumbai+400709">Get directions</a> <a class="button plain" href="contact.html">Contact us</a></p>
+        <p class="actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Kanchan+Jewellers+Sector+18+Kopar+Khairane+Navi+Mumbai+400709">Get directions</a> <a class="button clear" href="contact.html">Contact us</a></p>
       </div>
-      <img class="photo" src="images/shop-sign.webp" width="720" height="540" alt="The Kanchan Jewellers shop sign in Marathi, decorated with flowers" loading="lazy">
     </section>
   </main>
 

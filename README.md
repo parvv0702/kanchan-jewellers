@@ -4,7 +4,7 @@ Website for Kanchan Jewellers, a jewellery shop in Navi Mumbai. Made with the ow
 
 - `index.html`, `about.html`, `collections.html`, `contact.html`: the four pages
 - `styles.css`: all styling, including tablet and phone layouts
-- `script.js`: phone menu, collection filters and the WhatsApp enquiry form
+- `script.js`: phone menu, collection filters, glass effects, video button and the WhatsApp enquiry form
 - `images/`: photos, video stills and logo supplied by the shop
 - `docs/wireframe.png`: the first sketch
 
