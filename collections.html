@@ -3,152 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Collections | Kanchan Jewellers</title>
-  <meta name="description" content="See jewellery from Kanchan Jewellers, Navi Mumbai, and ask about any piece.">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600&display=swap">
+  <title>Jewellery | Kanchan Jewellers</title>
+  <meta name="description" content="Mangalsutra, necklaces, earrings, rings, bracelets and pendants from Kanchan Jewellers, Navi Mumbai. Ask about any piece on WhatsApp.">
+  <meta property="og:title" content="Jewellery | Kanchan Jewellers">
+  <meta property="og:description" content="Mangalsutra, necklaces, earrings, rings, bracelets and pendants from Kanchan Jewellers, Navi Mumbai. Ask about any piece on WhatsApp.">
+  <meta property="og:image" content="https://parvv0702.github.io/kanchan-jewellers/images/share.jpg">
+  <meta name="theme-color" content="#a3131f">
   <link rel="icon" href="images/logo.webp">
+  <link rel="preload" href="fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <meta name="theme-color" content="#17181a">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="plain">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header glass">
-    <a class="name" href="index.html"><img src="images/logo.webp" width="240" height="240" alt="">Kanchan Jewellers</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="images/logo.webp" width="240" height="240" alt="">Kanchan Jewellers</a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Main">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About us</a></li>
-        <li><a href="collections.html" aria-current="page">Collections</a></li>
+        <li class="home-link"><a href="index.html">Home</a></li>
+        <li><a href="collections.html" aria-current="page">Jewellery</a></li>
+        <li><a href="index.html#rate">Gold rate</a></li>
+        <li><a href="about.html">The shop</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <section class="wrap top">
-      <h1>Collections</h1>
-      <p class="lead">A few pieces from the shop. See something you like? Ask us about it, or come and try it on.</p>
-      <div class="filters" role="group" aria-label="Show jewellery by type">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="mangalsutra" aria-pressed="false">Mangalsutra</button>
-        <button type="button" data-filter="necklaces" aria-pressed="false">Necklaces</button>
-        <button type="button" data-filter="pendants" aria-pressed="false">Pendants</button>
-        <button type="button" data-filter="rings" aria-pressed="false">Rings</button>
-        <button type="button" data-filter="earrings" aria-pressed="false">Earrings</button>
-        <button type="button" data-filter="bracelets" aria-pressed="false">Bracelets</button>
-      </div>
-      <p id="count" role="status"></p>
+    <section class="page-head">
+      <h1>Jewellery</h1>
+      <p>Put the ones you like in a tray, as you would at the counter, then send us the whole tray on WhatsApp.</p>
+    </section>
+    <section class="catalogue" aria-label="Pieces">
+      <div class="filters" role="group" aria-label="Show one kind of jewellery"><button type="button" data-filter="all" aria-pressed="true">Everything</button><button type="button" data-filter="mangalsutra" aria-pressed="false">Mangalsutra</button><button type="button" data-filter="necklaces" aria-pressed="false">Necklaces</button><button type="button" data-filter="earrings" aria-pressed="false">Earrings</button><button type="button" data-filter="rings" aria-pressed="false">Rings</button><button type="button" data-filter="bracelets" aria-pressed="false">Bracelets</button><button type="button" data-filter="pendants" aria-pressed="false">Pendants</button></div>
+      <p id="count" class="sr" role="status"></p>
       <ul class="pieces">
-        <li data-type="mangalsutra">
-          <img src="images/mangalsutra-1.webp" width="640" height="640" alt="Mangalsutra with round gold pendant" loading="lazy">
-          <h2>Mangalsutra with round gold pendant</h2>
-          <a href="contact.html?looking=Mangalsutra&amp;piece=Mangalsutra%20with%20round%20gold%20pendant" aria-label="Ask about Mangalsutra with round gold pendant">Ask about this piece</a>
-        </li>
-        <li data-type="necklaces">
-          <img src="images/necklace-1.webp" width="640" height="640" alt="Diamond necklace with green stones" loading="lazy">
-          <h2>Diamond necklace with green stones</h2>
-          <a href="contact.html?looking=Necklaces&amp;piece=Diamond%20necklace%20with%20green%20stones" aria-label="Ask about Diamond necklace with green stones">Ask about this piece</a>
-        </li>
-        <li data-type="rings">
-          <img src="images/ring-1.webp" width="560" height="560" alt="Diamond ring with flower setting" loading="lazy">
-          <h2>Diamond ring with flower setting</h2>
-          <a href="contact.html?looking=Rings&amp;piece=Diamond%20ring%20with%20flower%20setting" aria-label="Ask about Diamond ring with flower setting">Ask about this piece</a>
-        </li>
-        <li data-type="earrings">
-          <img src="images/earrings-1.webp" width="640" height="640" alt="Red stone studs" loading="lazy">
-          <h2>Red stone studs</h2>
-          <a href="contact.html?looking=Earrings&amp;piece=Red%20stone%20studs" aria-label="Ask about Red stone studs">Ask about this piece</a>
-        </li>
-        <li data-type="pendants">
-          <img src="images/pendant-1.webp" width="640" height="628" alt="Leaf branch pendant" loading="lazy">
-          <h2>Leaf branch pendant</h2>
-          <a href="contact.html?looking=Pendants&amp;piece=Leaf%20branch%20pendant" aria-label="Ask about Leaf branch pendant">Ask about this piece</a>
-        </li>
-        <li data-type="bracelets">
-          <img src="images/bracelet-1.webp" width="640" height="640" alt="Gold bracelet with leopard design" loading="lazy">
-          <h2>Gold bracelet with leopard design</h2>
-          <a href="contact.html?looking=Bracelets&amp;piece=Gold%20bracelet%20with%20leopard%20design" aria-label="Ask about Gold bracelet with leopard design">Ask about this piece</a>
-        </li>
-        <li data-type="necklaces">
-          <img src="images/necklace-2.webp" width="480" height="480" alt="Gold necklace set with green and white stones" loading="lazy">
-          <h2>Gold necklace set with green and white stones</h2>
-          <a href="contact.html?looking=Necklaces&amp;piece=Gold%20necklace%20set%20with%20green%20and%20white%20stones" aria-label="Ask about Gold necklace set with green and white stones">Ask about this piece</a>
-        </li>
-        <li data-type="mangalsutra">
-          <img src="images/mangalsutra-2.webp" width="640" height="640" alt="Black bead mangalsutra designs" loading="lazy">
-          <h2>Black bead mangalsutra designs</h2>
-          <a href="contact.html?looking=Mangalsutra&amp;piece=Black%20bead%20mangalsutra%20designs" aria-label="Ask about Black bead mangalsutra designs">Ask about this piece</a>
-        </li>
-        <li data-type="earrings">
-          <img src="images/earrings-2.webp" width="640" height="640" alt="Green stone earrings" loading="lazy">
-          <h2>Green stone earrings</h2>
-          <a href="contact.html?looking=Earrings&amp;piece=Green%20stone%20earrings" aria-label="Ask about Green stone earrings">Ask about this piece</a>
-        </li>
-        <li data-type="rings">
-          <img src="images/ring-2.webp" width="560" height="560" alt="Diamond ring with pear shape setting" loading="lazy">
-          <h2>Diamond ring with pear shape setting</h2>
-          <a href="contact.html?looking=Rings&amp;piece=Diamond%20ring%20with%20pear%20shape%20setting" aria-label="Ask about Diamond ring with pear shape setting">Ask about this piece</a>
-        </li>
-        <li data-type="pendants">
-          <img src="images/pendant-2.webp" width="640" height="640" alt="Long gold pendant with stone line" loading="lazy">
-          <h2>Long gold pendant with stone line</h2>
-          <a href="contact.html?looking=Pendants&amp;piece=Long%20gold%20pendant%20with%20stone%20line" aria-label="Ask about Long gold pendant with stone line">Ask about this piece</a>
-        </li>
-        <li data-type="necklaces">
-          <img src="images/necklace-3.webp" width="640" height="640" alt="Long gold necklace with peacock pendant" loading="lazy">
+        <li class="piece tall" data-type="necklaces">
+          <button class="look" type="button" aria-label="Look closer: Long gold necklace with peacock pendant"><img src="images/necklace.webp" width="1200" height="2000" alt="Long gold necklace with peacock pendant"></button>
           <h2>Long gold necklace with peacock pendant</h2>
-          <a href="contact.html?looking=Necklaces&amp;piece=Long%20gold%20necklace%20with%20peacock%20pendant" aria-label="Ask about Long gold necklace with peacock pendant">Ask about this piece</a>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Long%20gold%20necklace%20with%20peacock%20pendant" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Long gold necklace with peacock pendant">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Long gold necklace with peacock pendant" aria-label="Keep Long gold necklace with peacock pendant in my tray">Add to tray</button></p>
         </li>
-        <li data-type="earrings">
-          <img src="images/earrings-3.webp" width="640" height="640" alt="Crescent earrings" loading="lazy">
-          <h2>Crescent earrings</h2>
-          <a href="contact.html?looking=Earrings&amp;piece=Crescent%20earrings" aria-label="Ask about Crescent earrings">Ask about this piece</a>
+        <li class="piece wide" data-type="mangalsutra">
+          <button class="look" type="button" aria-label="Look closer: Mangalsutra with flower pendant"><img src="images/mangalsutra-1.webp" width="1200" height="1200" alt="Mangalsutra with flower pendant"></button>
+          <h2>Mangalsutra with flower pendant</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Mangalsutra%20with%20flower%20pendant" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Mangalsutra with flower pendant">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Mangalsutra with flower pendant" aria-label="Keep Mangalsutra with flower pendant in my tray">Add to tray</button></p>
         </li>
-        <li data-type="mangalsutra">
-          <img src="images/mangalsutra-3.webp" width="640" height="640" alt="Mangalsutra with coloured beads" loading="lazy">
+        <li class="piece " data-type="rings">
+          <button class="look" type="button" aria-label="Look closer: Diamond ring with flower setting"><img src="images/ring-1.webp" width="1120" height="1120" alt="Diamond ring with flower setting"></button>
+          <h2>Diamond ring with flower setting</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Diamond%20ring%20with%20flower%20setting" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Diamond ring with flower setting">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Diamond ring with flower setting" aria-label="Keep Diamond ring with flower setting in my tray">Add to tray</button></p>
+        </li>
+        <li class="piece " data-type="earrings">
+          <button class="look" type="button" aria-label="Look closer: Red stone studs"><img src="images/earrings-1.webp" width="1200" height="1200" alt="Red stone studs" loading="lazy"></button>
+          <h2>Red stone studs</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Red%20stone%20studs" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Red stone studs">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Red stone studs" aria-label="Keep Red stone studs in my tray">Add to tray</button></p>
+        </li>
+        <li class="piece wide" data-type="necklaces">
+          <button class="look" type="button" aria-label="Look closer: Diamond necklace with green stones"><img src="images/necklace-1.webp" width="1200" height="1200" alt="Diamond necklace with green stones" loading="lazy"></button>
+          <h2>Diamond necklace with green stones</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Diamond%20necklace%20with%20green%20stones" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Diamond necklace with green stones">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Diamond necklace with green stones" aria-label="Keep Diamond necklace with green stones in my tray">Add to tray</button></p>
+        </li>
+        <li class="piece wide" data-type="earrings">
+          <button class="look" type="button" aria-label="Look closer: Gold drop earrings with red and green stones"><img src="images/earrings-set.webp" width="1200" height="1500" alt="Gold drop earrings with red and green stones" loading="lazy"></button>
+          <h2>Gold drop earrings with red and green stones</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Gold%20drop%20earrings%20with%20red%20and%20green%20stones" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Gold drop earrings with red and green stones">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Gold drop earrings with red and green stones" aria-label="Keep Gold drop earrings with red and green stones in my tray">Add to tray</button></p>
+        </li>
+        <li class="piece " data-type="bracelets">
+          <button class="look" type="button" aria-label="Look closer: Gold bracelet with leopard design"><img src="images/bracelet-1.webp" width="1200" height="1200" alt="Gold bracelet with leopard design" loading="lazy"></button>
+          <h2>Gold bracelet with leopard design</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Gold%20bracelet%20with%20leopard%20design" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Gold bracelet with leopard design">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Gold bracelet with leopard design" aria-label="Keep Gold bracelet with leopard design in my tray">Add to tray</button></p>
+        </li>
+        <li class="piece " data-type="pendants">
+          <button class="look" type="button" aria-label="Look closer: Long gold pendant with stone line"><img src="images/pendant-2.webp" width="1200" height="1200" alt="Long gold pendant with stone line" loading="lazy"></button>
+          <h2>Long gold pendant with stone line</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Long%20gold%20pendant%20with%20stone%20line" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Long gold pendant with stone line">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Long gold pendant with stone line" aria-label="Keep Long gold pendant with stone line in my tray">Add to tray</button></p>
+        </li>
+        <li class="piece " data-type="mangalsutra">
+          <button class="look" type="button" aria-label="Look closer: Mangalsutra with coloured beads"><img src="images/mangalsutra-3.webp" width="1200" height="1200" alt="Mangalsutra with coloured beads" loading="lazy"></button>
           <h2>Mangalsutra with coloured beads</h2>
-          <a href="contact.html?looking=Mangalsutra&amp;piece=Mangalsutra%20with%20coloured%20beads" aria-label="Ask about Mangalsutra with coloured beads">Ask about this piece</a>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Mangalsutra%20with%20coloured%20beads" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Mangalsutra with coloured beads">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Mangalsutra with coloured beads" aria-label="Keep Mangalsutra with coloured beads in my tray">Add to tray</button></p>
         </li>
-        <li data-type="pendants">
-          <img src="images/pendant-3.webp" width="640" height="640" alt="Flower chain with drop pendant" loading="lazy">
-          <h2>Flower chain with drop pendant</h2>
-          <a href="contact.html?looking=Pendants&amp;piece=Flower%20chain%20with%20drop%20pendant" aria-label="Ask about Flower chain with drop pendant">Ask about this piece</a>
+        <li class="piece " data-type="earrings">
+          <button class="look" type="button" aria-label="Look closer: Green stone earrings"><img src="images/earrings-2.webp" width="1200" height="1200" alt="Green stone earrings" loading="lazy"></button>
+          <h2>Green stone earrings</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Green%20stone%20earrings" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Green stone earrings">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Green stone earrings" aria-label="Keep Green stone earrings in my tray">Add to tray</button></p>
         </li>
-        <li data-type="rings">
-          <img src="images/ring-3.webp" width="560" height="560" alt="Diamond ring with sunburst setting" loading="lazy">
-          <h2>Diamond ring with sunburst setting</h2>
-          <a href="contact.html?looking=Rings&amp;piece=Diamond%20ring%20with%20sunburst%20setting" aria-label="Ask about Diamond ring with sunburst setting">Ask about this piece</a>
+        <li class="piece wide" data-type="necklaces">
+          <button class="look" type="button" aria-label="Look closer: Gold necklace set with green and white stones"><img src="images/necklace-2.webp" width="960" height="960" alt="Gold necklace set with green and white stones" loading="lazy"></button>
+          <h2>Gold necklace set with green and white stones</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Gold%20necklace%20set%20with%20green%20and%20white%20stones" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Gold necklace set with green and white stones">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Gold necklace set with green and white stones" aria-label="Keep Gold necklace set with green and white stones in my tray">Add to tray</button></p>
         </li>
-        <li data-type="earrings">
-          <img src="images/earrings-4.webp" width="640" height="640" alt="Diamond drop earrings with green stones" loading="lazy">
+        <li class="piece " data-type="rings">
+          <button class="look" type="button" aria-label="Look closer: Diamond ring with pear shape setting"><img src="images/ring-2.webp" width="1120" height="1120" alt="Diamond ring with pear shape setting" loading="lazy"></button>
+          <h2>Diamond ring with pear shape setting</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Diamond%20ring%20with%20pear%20shape%20setting" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Diamond ring with pear shape setting">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Diamond ring with pear shape setting" aria-label="Keep Diamond ring with pear shape setting in my tray">Add to tray</button></p>
+        </li>
+        <li class="piece " data-type="earrings">
+          <button class="look" type="button" aria-label="Look closer: Diamond drop earrings with green stones"><img src="images/earrings-4.webp" width="1200" height="1200" alt="Diamond drop earrings with green stones" loading="lazy"></button>
           <h2>Diamond drop earrings with green stones</h2>
-          <a href="contact.html?looking=Earrings&amp;piece=Diamond%20drop%20earrings%20with%20green%20stones" aria-label="Ask about Diamond drop earrings with green stones">Ask about this piece</a>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Diamond%20drop%20earrings%20with%20green%20stones" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Diamond drop earrings with green stones">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Diamond drop earrings with green stones" aria-label="Keep Diamond drop earrings with green stones in my tray">Add to tray</button></p>
         </li>
-        <li data-type="bracelets">
-          <img src="images/bracelet-2.webp" width="640" height="640" alt="Broad gold bracelet" loading="lazy">
+        <li class="piece " data-type="pendants">
+          <button class="look" type="button" aria-label="Look closer: Flower chain with drop pendant"><img src="images/pendant-3.webp" width="1200" height="1200" alt="Flower chain with drop pendant" loading="lazy"></button>
+          <h2>Flower chain with drop pendant</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Flower%20chain%20with%20drop%20pendant" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Flower chain with drop pendant">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Flower chain with drop pendant" aria-label="Keep Flower chain with drop pendant in my tray">Add to tray</button></p>
+        </li>
+        <li class="piece " data-type="rings">
+          <button class="look" type="button" aria-label="Look closer: Diamond ring with sunburst setting"><img src="images/ring-3.webp" width="1120" height="1120" alt="Diamond ring with sunburst setting" loading="lazy"></button>
+          <h2>Diamond ring with sunburst setting</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Diamond%20ring%20with%20sunburst%20setting" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Diamond ring with sunburst setting">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Diamond ring with sunburst setting" aria-label="Keep Diamond ring with sunburst setting in my tray">Add to tray</button></p>
+        </li>
+        <li class="piece " data-type="mangalsutra">
+          <button class="look" type="button" aria-label="Look closer: Black bead mangalsutra designs"><img src="images/mangalsutra-2.webp" width="1200" height="1200" alt="Black bead mangalsutra designs" loading="lazy"></button>
+          <h2>Black bead mangalsutra designs</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Black%20bead%20mangalsutra%20designs" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Black bead mangalsutra designs">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Black bead mangalsutra designs" aria-label="Keep Black bead mangalsutra designs in my tray">Add to tray</button></p>
+        </li>
+        <li class="piece " data-type="earrings">
+          <button class="look" type="button" aria-label="Look closer: Crescent earrings"><img src="images/earrings-3.webp" width="1200" height="1200" alt="Crescent earrings" loading="lazy"></button>
+          <h2>Crescent earrings</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Crescent%20earrings" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Crescent earrings">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Crescent earrings" aria-label="Keep Crescent earrings in my tray">Add to tray</button></p>
+        </li>
+        <li class="piece " data-type="pendants">
+          <button class="look" type="button" aria-label="Look closer: Leaf branch pendant"><img src="images/pendant-1.webp" width="1200" height="1178" alt="Leaf branch pendant" loading="lazy"></button>
+          <h2>Leaf branch pendant</h2>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Leaf%20branch%20pendant" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Leaf branch pendant">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Leaf branch pendant" aria-label="Keep Leaf branch pendant in my tray">Add to tray</button></p>
+        </li>
+        <li class="piece " data-type="bracelets">
+          <button class="look" type="button" aria-label="Look closer: Broad gold bracelet"><img src="images/bracelet-2.webp" width="1200" height="1200" alt="Broad gold bracelet" loading="lazy"></button>
           <h2>Broad gold bracelet</h2>
-          <a href="contact.html?looking=Bracelets&amp;piece=Broad%20gold%20bracelet" aria-label="Ask about Broad gold bracelet">Ask about this piece</a>
+          <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20know%20more%20about%3A%20Broad%20gold%20bracelet" target="_blank" rel="noopener" aria-label="Ask on WhatsApp about Broad gold bracelet">Ask</a> <button class="tray-toggle" type="button" aria-pressed="false" data-piece="Broad gold bracelet" aria-label="Keep Broad gold bracelet in my tray">Add to tray</button></p>
         </li>
       </ul>
-      <p class="more">We also keep chains and silver jewellery. Designs and availability change, so please ask us before you visit for one piece.</p>
+      <p class="more">We also keep bangles, chains, coins and silver. Designs and stock change, so please ask before you travel for one piece.</p>
     </section>
+    <div class="tray" hidden>
+      <p><strong data-tray-count></strong> <span data-tray-names></span></p>
+      <button type="button" class="tray-clear">Empty tray</button>
+      <a class="button" data-tray-send href="https://wa.me/917877341102" target="_blank" rel="noopener">Send my tray</a>
+    </div>
+    <dialog class="viewer" aria-label="Piece">
+      <button class="close" type="button">Close</button>
+      <img src="images/logo.webp" alt="">
+      <div>
+        <h2></h2>
+        <p>Weight, price and availability change, so we answer those on WhatsApp.</p>
+        <p class="actions"><a class="button" href="https://wa.me/917877341102" target="_blank" rel="noopener">Ask about this piece</a></p>
+        <p class="step"><button type="button" data-step="-1">Previous</button> <button type="button" data-step="1">Next</button></p>
+      </div>
+    </dialog>
   </main>
 
-  <footer>
+  <footer class="site-footer">
+    <p class="footer-name"><span lang="mr">कंचन ज्वेलर्स</span></p>
     <div>
-      <p class="name">Kanchan Jewellers</p>
-      <p>Shop no. 9/10, Channel Tower, Plot no. 75, <br>Vashi Kopar Khairane Road, near Gulab Sons Dairy, <br>Sector 18, Kopar Khairane, Navi Mumbai 400709</p>
-    </div>
-    <div>
-      <h2>Call us</h2>
-      <p><a href="tel:+917877341102">+91 78773 41102</a><br class="keep"><a href="tel:+918779413769">+91 87794 13769</a></p>
-    </div>
-    <div>
-      <h2>Follow us</h2>
-      <p><a href="https://www.instagram.com/kanchanjewellers_koparkhairane/">Instagram</a></p>
+      <p>Shop no. 9/10, Channel Tower, Plot no. 75,<br>Vashi Kopar Khairane Road, near Gulab Sons Dairy,<br>Sector 18, Kopar Khairane, Navi Mumbai 400709</p>
+      <p><a href="tel:+917877341102">+91 78773 41102</a><br><a href="tel:+918779413769">+91 87794 13769</a></p>
+      <p><a href="https://www.instagram.com/kanchanjewellers_koparkhairane/">Instagram</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Kanchan+Jewellers+Sector+18+Kopar+Khairane+Navi+Mumbai+400709">Google Maps</a></p>
     </div>
   </footer>
+
+  <div class="ask">
+    <div class="ask-panel" id="ask-panel" hidden>
+      <p>What would you like to ask?</p>
+      <ul>
+      <li><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20what%20is%20today%27s%20gold%20rate%3F" target="_blank" rel="noopener">Today's gold rate</a></li>
+      <li><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20are%20you%20open%20today%2C%20and%20until%20what%20time%3F" target="_blank" rel="noopener">If the shop is open</a></li>
+      <li><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20am%20looking%20for%20a%20piece%20of%20jewellery.%20Can%20you%20help%20me%3F" target="_blank" rel="noopener">A piece of jewellery</a></li>
+      <li><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C" target="_blank" rel="noopener">Something else</a></li>
+      </ul>
+    </div>
+    <a class="ask-button" href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp us</span></a>
+  </div>
+
+  <dialog class="player" aria-label="Video">
+    <button class="close" type="button">Close</button>
+    <div class="player-frame"></div>
+    <a class="player-link" href="https://www.instagram.com/kanchanjewellers_koparkhairane/" target="_blank" rel="noopener">Open this reel on Instagram</a>
+  </dialog>
 </body>
 </html>

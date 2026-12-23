@@ -1,196 +1,204 @@
-// The shop's WhatsApp number with country code and no spaces
+// ---------- Things the shop changes ----------
+// WhatsApp number with country code and no spaces
 const WHATSAPP_NUMBER = "917877341102";
+// Gold rate for 10 grams, and the day it was posted
+const GOLD_RATE = { date: "2026-12-22", 24: 123600, 22: 113700, 18: 95300 };
 
-document.documentElement.classList.add("js");
-
-// Phone menu
-const menuButton = document.querySelector(".menu-button");
-const menu = document.querySelector("#menu");
-menuButton.addEventListener("click", () => {
-  const open = menu.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", open);
-});
-
-// Collections: show one type of jewellery at a time
-const filterButtons = document.querySelectorAll("[data-filter]");
-const pieces = document.querySelectorAll("[data-type]");
-
-function showPieces(type) {
-  let shown = 0;
-  pieces.forEach((piece) => {
-    piece.hidden = type !== "all" && piece.dataset.type !== type;
-    if (!piece.hidden) shown++;
-  });
-  filterButtons.forEach((button) => {
-    button.setAttribute("aria-pressed", button.dataset.filter === type);
-  });
-  document.querySelector("#count").textContent = shown + " pieces shown";
-}
-
-if (filterButtons.length > 0) {
-  pieces.forEach((piece, index) => { piece.style.viewTransitionName = "piece-" + index; });
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const change = () => showPieces(button.dataset.filter);
-      // pieces glide to their new places where the browser supports it
-      document.startViewTransition ? document.startViewTransition(change) : change();
-    });
-  });
-  // collections.html#gold opens with the gold pieces showing
-  const fromLink = location.hash.slice(1);
-  if (document.querySelector(`[data-filter="${CSS.escape(fromLink)}"]`)) showPieces(fromLink);
-}
-
-// Contact form: build the message and open WhatsApp
-const form = document.querySelector("#enquiry");
-if (form) {
-  // contact.html?looking=Rings opens with Rings already chosen
-  const link = new URLSearchParams(location.search);
-  const looking = link.get("looking");
-  const choice = [...form.looking.options].find((option) => option.value === looking);
-  if (choice) choice.selected = true;
-  if (link.get("piece")) form.message.value = "I would like to know more about: " + link.get("piece");
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const note = document.querySelector("#form-note");
-    const text = `Hello, I am ${form.name.value}.\nLooking for: ${form.looking.value}\n${form.message.value}`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    note.textContent = "WhatsApp should now be open. Press send there to finish.";
-  });
-}
-
-// ---------- Glass ----------
+const $ = (selector, from = document) => from.querySelector(selector);
+const $$ = (selector, from = document) => [...from.querySelectorAll(selector)];
+const whatsapp = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+const rupees = (amount) => "₹" + Math.round(amount).toLocaleString("en-IN");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Light follows the pointer across each piece of glass
-document.querySelectorAll(".glass").forEach((pane) => {
-  pane.addEventListener("pointermove", (event) => {
-    const box = pane.getBoundingClientRect();
-    pane.style.setProperty("--x", event.clientX - box.left + "px");
-    pane.style.setProperty("--y", event.clientY - box.top + "px");
-  });
+// ---------- Phone menu ----------
+const menuButton = $(".menu-button");
+const menu = $("#menu");
+const setMenu = (open) => {
+  menu.classList.toggle("open", open);
+  menuButton.setAttribute("aria-expanded", open);
+  menuButton.textContent = open ? "Close" : "Menu";
+};
+menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.addEventListener("click", (event) => { if (event.target.closest("a")) setMenu(false); });
+
+// ---------- WhatsApp button: choose what to ask ----------
+const askButton = $(".ask-button");
+const askPanel = $("#ask-panel");
+const setAsk = (open) => {
+  askPanel.hidden = !open;
+  askButton.setAttribute("aria-expanded", open);
+};
+askButton.setAttribute("role", "button");
+askButton.setAttribute("aria-controls", "ask-panel");
+setAsk(false);
+askButton.addEventListener("click", (event) => { event.preventDefault(); setAsk(askPanel.hidden); });
+askButton.addEventListener("keydown", (event) => { if (event.key === " ") { event.preventDefault(); askButton.click(); } });
+document.addEventListener("click", (event) => { if (!event.target.closest(".ask")) setAsk(false); });
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  if (!askPanel.hidden) { setAsk(false); askButton.focus(); }
+  if (menu.classList.contains("open")) { setMenu(false); menuButton.focus(); }
 });
 
-// Bending edge. A small picture is drawn for each pane: red says how far to
-// push the background sideways, green how far up or down. Only the rim pushes.
-function bendMap(width, height, radius, rim) {
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.ceil(width / 2);
-  canvas.height = Math.ceil(height / 2);
-  const context = canvas.getContext("2d");
-  const image = context.createImageData(canvas.width, canvas.height);
-  for (let i = 0; i < image.data.length; i += 4) {
-    const px = ((i / 4) % canvas.width) * 2 - width / 2;
-    const py = Math.floor(i / 4 / canvas.width) * 2 - height / 2;
-    // distance from this point to the edge of a rounded rectangle
-    const qx = Math.abs(px) - width / 2 + radius;
-    const qy = Math.abs(py) - height / 2 + radius;
-    const cornerX = Math.max(qx, 0);
-    const cornerY = Math.max(qy, 0);
-    const corner = Math.hypot(cornerX, cornerY);
-    const inside = radius - corner - Math.min(Math.max(qx, qy), 0);
-    const push = Math.max(0, 1 - Math.max(inside, 0) / rim) ** 2;
-    let dx = corner ? cornerX / corner : qx > qy ? 1 : 0;
-    let dy = corner ? cornerY / corner : qx > qy ? 0 : 1;
-    image.data[i] = 128 - Math.sign(px) * dx * push * 127;
-    image.data[i + 1] = 128 - Math.sign(py) * dy * push * 127;
-    image.data[i + 2] = 128;
-    image.data[i + 3] = 255;
+// ---------- Gold rate ----------
+const sum = $("#sum");
+if (sum) {
+  const day = new Date(GOLD_RATE.date + "T00:00:00+05:30");
+  const date = $("[data-rate-date]");
+  date.dateTime = GOLD_RATE.date;
+  date.textContent = day.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
+  $$("[data-rate]").forEach((cell) => { cell.textContent = rupees(GOLD_RATE[cell.dataset.rate]); });
+  const age = Math.floor((Date.now() - day) / 86400000);
+  if (age > 1) $("[data-rate-age]").textContent = ` That was ${age} days ago, so please ask for today's.`;
+
+  const work = () => {
+    const grams = Math.min(1000, Math.max(0, Number(sum.grams.value) || 0));
+    $("#worth").textContent = rupees((GOLD_RATE[sum.carat.value] / 10) * grams);
+  };
+  sum.addEventListener("input", work);
+  sum.addEventListener("submit", (event) => event.preventDefault());
+  work();
+}
+
+// ---------- Reels play in a window on this page ----------
+const player = $(".player");
+const frame = $(".player-frame");
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("[data-reel], [data-video]");
+  if (!link || event.metaKey || event.ctrlKey) return;
+  event.preventDefault();
+  const { reel, video } = link.dataset;
+  const screen = document.createElement(video ? "video" : "iframe");
+  if (video) {
+    Object.assign(screen, { src: video, controls: true, autoplay: true, playsInline: true });
+  } else {
+    screen.src = `https://www.instagram.com/reel/${reel}/embed/`;
+    screen.title = "Instagram reel: " + $("h3", link).textContent;
+    screen.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    screen.allowFullscreen = true;
   }
-  context.putImageData(image, 0, 0);
-  return canvas.toDataURL();
+  $(".player-link").hidden = Boolean(video);
+  if (reel) $(".player-link").href = link.href;
+  frame.replaceChildren(screen);
+  player.showModal();
+});
+player.addEventListener("close", () => frame.replaceChildren());
+
+// every window closes with its button or a click outside it
+$$("dialog").forEach((box) => {
+  $(".close", box).addEventListener("click", () => box.close());
+  box.addEventListener("click", (event) => { if (event.target === box) box.close(); });
+});
+
+// ---------- Customer reels: arrows ----------
+const rail = $(".rail");
+if (rail) {
+  const arrows = $$("[data-rail]");
+  const update = () => {
+    arrows[0].disabled = rail.scrollLeft < 8;
+    arrows[1].disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+  };
+  arrows.forEach((arrow) => arrow.addEventListener("click", () => {
+    rail.scrollBy({ left: Number(arrow.dataset.rail) * ($(".reel", rail).offsetWidth + 24), behavior: calm ? "auto" : "smooth" });
+  }));
+  rail.addEventListener("scroll", update, { passive: true });
+  new ResizeObserver(update).observe(rail);
 }
 
-// Only Chromium browsers can use an SVG filter on the background.
-// Safari and Firefox keep the frosted glass from styles.css.
-if (navigator.userAgentData && innerWidth > 760) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("width", "0");
-  svg.setAttribute("height", "0");
-  svg.setAttribute("aria-hidden", "true");
-  svg.style.position = "absolute";
-  document.body.append(svg);
-
-  document.querySelectorAll(".glass").forEach((pane, index) => {
-    const bend = () => {
-      const width = pane.offsetWidth;
-      const height = pane.offsetHeight;
-      if (!width || !height) return;
-      const radius = Math.min(parseFloat(getComputedStyle(pane).borderRadius), height / 2);
-      const map = bendMap(width, height, radius, Math.min(34, height / 2));
-      let filter = svg.querySelector("#bend-" + index);
-      if (!filter) {
-        filter = document.createElementNS("http://www.w3.org/2000/svg", "filter");
-        filter.id = "bend-" + index;
-        svg.append(filter);
-      }
-      filter.setAttribute("filterUnits", "userSpaceOnUse");
-      filter.setAttribute("color-interpolation-filters", "sRGB");
-      filter.setAttribute("x", 0);
-      filter.setAttribute("y", 0);
-      filter.setAttribute("width", width);
-      filter.setAttribute("height", height);
-      filter.innerHTML = `<feImage href="${map}" x="0" y="0" width="${width}" height="${height}" preserveAspectRatio="none" result="map"/>
-        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="soft"/>
-        <feDisplacementMap in="soft" in2="map" scale="90" xChannelSelector="R" yChannelSelector="G"/>`;
-      pane.style.backdropFilter = `url(#bend-${index}) saturate(1.5)`;
-    };
-    new ResizeObserver(bend).observe(pane);
-  });
-}
-
-// ---------- First screen video ----------
-const film = document.querySelector(".hero-film");
+// ---------- Shop film: plays only while it is on screen ----------
+const film = $("[data-loop]");
 if (film) {
-  const filmButton = document.querySelector(".film-button");
-  filmButton.hidden = false;
-  const label = () => { filmButton.textContent = film.paused ? "Play video" : "Pause video"; };
-  film.addEventListener("play", label);
-  film.addEventListener("pause", label);
-  filmButton.addEventListener("click", () => (film.paused ? film.play() : film.pause()));
-  if (calm) { film.autoplay = false; film.pause(); }
+  const button = $(".film-button");
+  let wanted = !calm;
+  const label = () => { button.textContent = wanted ? "Pause video" : "Play video"; };
+  button.addEventListener("click", () => { wanted = !wanted; wanted ? film.play().catch(() => {}) : film.pause(); label(); });
+  new IntersectionObserver(([entry]) => { entry.isIntersecting && wanted ? film.play().catch(() => {}) : film.pause(); }, { threshold: 0.2 }).observe(film);
   label();
 }
 
-// ---------- Jeweller's glass ----------
-const loupePhoto = document.querySelector(".loupe-photo");
-if (loupePhoto) {
-  const loupe = loupePhoto.querySelector(".loupe");
-  const photo = loupePhoto.querySelector("img");
-  const zoom = 1.9;
-  let held = false;
+// ---------- Jewellery page ----------
+const pieces = $$(".piece");
+if (pieces.length) {
+  const list = $(".pieces");
+  const filters = $$("[data-filter]");
+  const nameOf = (piece) => $("h2", piece).textContent;
 
-  const place = (x, y) => {
-    const { width, height } = photo.getBoundingClientRect();
-    // the photo is cropped to fit its frame, so crop the enlarged copy the same way
-    const scale = Math.max(width / 720, height / 900);
-    const cutX = (720 * scale - width) / 2;
-    const cutY = (900 * scale - height) / 2;
-    const half = loupe.offsetWidth / 2;
-    loupe.style.transform = `translate(${x}px, ${y}px)`;
-    loupe.style.backgroundSize = `${720 * scale * zoom}px ${900 * scale * zoom}px`;
-    loupe.style.backgroundPosition = `${half - (x + cutX) * zoom}px ${half - (y + cutY) * zoom}px`;
+  // one kind at a time
+  const show = (kind) => {
+    pieces.forEach((piece) => { piece.hidden = kind !== "all" && piece.dataset.type !== kind; });
+    list.classList.toggle("filtered", kind !== "all");
+    filters.forEach((button) => button.setAttribute("aria-pressed", button.dataset.filter === kind));
+    const shown = pieces.filter((piece) => !piece.hidden).length;
+    $("#count").textContent = `${shown} pieces shown`;
   };
-  const follow = (event) => {
-    held = true;
-    const box = photo.getBoundingClientRect();
-    place(event.clientX - box.left, event.clientY - box.top);
+  pieces.forEach((piece, i) => { piece.style.viewTransitionName = "piece-" + i; });
+  filters.forEach((button) => button.addEventListener("click", () => {
+    const kind = button.dataset.filter;
+    const change = () => show(kind);
+    document.startViewTransition && !calm ? document.startViewTransition(change) : change();
+    history.replaceState(null, "", kind === "all" ? location.pathname : "#" + kind);
+  }));
+  const fromLink = () => { if (filters.some((button) => button.dataset.filter === location.hash.slice(1))) show(location.hash.slice(1)); };
+  fromLink();
+  addEventListener("hashchange", fromLink);
+
+  // a closer look
+  const viewer = $(".viewer");
+  let open = 0;
+  const view = (piece) => {
+    open = pieces.indexOf(piece);
+    const photo = $("img", piece);
+    const large = $("img", viewer);
+    large.src = photo.getAttribute("src");
+    large.alt = photo.alt;
+    $("h2", viewer).textContent = nameOf(piece);
+    $(".button", viewer).href = whatsapp("Hello Kanchan Jewellers, I would like to know more about: " + nameOf(piece));
   };
-  // until someone moves it, the glass travels across the earrings with the scroll
-  const travel = () => {
-    if (held) return;
-    const box = photo.getBoundingClientRect();
-    const seen = (innerHeight - box.top) / (innerHeight + box.height);
-    // rest on the left earring, then glide to the right one
-    const step = calm ? 0 : Math.min(1, Math.max(0, (seen - 0.62) / 0.16));
-    const glide = step * step * (3 - 2 * step);
-    place(box.width * (0.27 + 0.46 * glide), box.height * (0.58 - 0.21 * glide));
+  const step = (by) => {
+    const shown = pieces.filter((piece) => !piece.hidden);
+    view(shown[(shown.indexOf(pieces[open]) + by + shown.length) % shown.length]);
   };
-  loupePhoto.addEventListener("pointermove", follow);
-  loupePhoto.addEventListener("pointerdown", follow);
-  loupePhoto.addEventListener("pointerleave", () => { held = false; });
-  addEventListener("scroll", travel, { passive: true });
-  addEventListener("resize", travel);
-  photo.complete ? travel() : photo.addEventListener("load", travel);
+  pieces.forEach((piece) => $(".look", piece).addEventListener("click", () => { view(piece); viewer.showModal(); }));
+  $$("[data-step]").forEach((button) => button.addEventListener("click", () => step(Number(button.dataset.step))));
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") step(1);
+    if (event.key === "ArrowLeft") step(-1);
+  });
+
+  // the tray: pieces kept in this browser until they are sent
+  const tray = $(".tray");
+  const toggles = $$(".tray-toggle");
+  const known = toggles.map((toggle) => toggle.dataset.piece);
+  let kept = [];
+  try { kept = JSON.parse(localStorage.getItem("tray") || "[]").filter((name) => known.includes(name)); } catch { kept = []; }
+  const drawTray = () => {
+    try { localStorage.setItem("tray", JSON.stringify(kept)); } catch { /* private browsing: the tray lasts for this visit */ }
+    tray.hidden = kept.length === 0;
+    document.body.classList.toggle("tray-open", kept.length > 0);
+    $("[data-tray-count]").textContent = `${kept.length} in your tray:`;
+    $("[data-tray-names]").textContent = kept.join(", ");
+    $("[data-tray-send]").href = whatsapp("Hello Kanchan Jewellers, I would like to know more about these pieces:\n" + kept.map((name) => "- " + name).join("\n"));
+    toggles.forEach((toggle) => {
+      const on = kept.includes(toggle.dataset.piece);
+      toggle.setAttribute("aria-pressed", on);
+      toggle.textContent = on ? "In your tray" : "Add to tray";
+    });
+  };
+  toggles.forEach((toggle) => toggle.addEventListener("click", () => {
+    const name = toggle.dataset.piece;
+    kept = kept.includes(name) ? kept.filter((other) => other !== name) : [...kept, name];
+    drawTray();
+  }));
+  $(".tray-clear").addEventListener("click", () => { kept = []; drawTray(); });
+  drawTray();
+}
+
+// ---------- Contact form: write the message, then open WhatsApp ----------
+const form = $("#enquiry");
+if (form) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    window.open(whatsapp(`Hello, I am ${form.name.value}.\nLooking for: ${form.looking.value}\n${form.message.value}`), "_blank", "noopener");
+    $("#form-note").textContent = "WhatsApp should now be open. Press send there to finish.";
+  });
 }

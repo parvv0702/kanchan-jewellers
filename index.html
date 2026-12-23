@@ -3,24 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kanchan Jewellers | Jewellery shop in Navi Mumbai</title>
-  <meta name="description" content="Kanchan Jewellers is a jewellery shop in Navi Mumbai. See the collections and send an enquiry.">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600&display=swap">
+  <title>Kanchan Jewellers | Gold, diamond and silver jewellery in Kopar Khairane</title>
+  <meta name="description" content="Kanchan means gold. See mangalsutra, necklaces, rings and more from Kanchan Jewellers, Navi Mumbai, check the gold rate and ask on WhatsApp.">
+  <meta property="og:title" content="Kanchan Jewellers | Gold, diamond and silver jewellery in Kopar Khairane">
+  <meta property="og:description" content="Kanchan means gold. See mangalsutra, necklaces, rings and more from Kanchan Jewellers, Navi Mumbai, check the gold rate and ask on WhatsApp.">
+  <meta property="og:image" content="https://parvv0702.github.io/kanchan-jewellers/images/share.jpg">
+  <meta name="theme-color" content="#a3131f">
   <link rel="icon" href="images/logo.webp">
+  <link rel="preload" href="fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <meta name="theme-color" content="#17181a">
   <script src="script.js" defer></script>
+  <script src="js/strand.js" type="module"></script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header glass">
-    <a class="name" href="index.html"><img src="images/logo.webp" width="240" height="240" alt="">Kanchan Jewellers</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="images/logo.webp" width="240" height="240" alt="">Kanchan Jewellers</a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Main">
       <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html">About us</a></li>
-        <li><a href="collections.html">Collections</a></li>
+        <li class="home-link"><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="collections.html">Jewellery</a></li>
+        <li><a href="index.html#rate">Gold rate</a></li>
+        <li><a href="about.html">The shop</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -28,113 +33,198 @@
 
   <main id="main">
     <section class="hero">
-      <video class="hero-film" poster="images/necklace.webp" width="720" height="1200" autoplay muted loop playsinline aria-label="A long gold necklace with green and red stones, from the shop's own video">
-        <source src="images/necklace.mp4" type="video/mp4">
-      </video>
-      <div class="glass hero-text">
-        <h1>Kanchan means gold.</h1>
-        <p class="lead">Gold, silver and diamond jewellery in Kopar Khairane, Navi Mumbai. Since 2001.</p>
-        <p class="actions"><a class="button" href="collections.html">See the collections</a> <a class="button clear" href="contact.html">Send an enquiry</a></p>
+      <h1><span class="kanchan" lang="mr">कंचन</span> <span class="means">means gold.</span></h1>
+      <canvas id="strand" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <p>It is also our name. Gold, diamond and silver jewellery in Kopar Khairane, Navi Mumbai, since 2001.</p>
+        <p class="actions"><a class="button" href="collections.html">See the jewellery</a> <a class="text-link" href="#visit">Find the shop</a></p>
       </div>
-      <button class="film-button" type="button" hidden>Pause video</button>
     </section>
 
-    <section class="wrap">
-      <h2>Collections</h2>
-      <ul class="stack">
-        <li class="sheet">
-          <img src="images/mangalsutra-1.webp" width="640" height="640" alt="" class="glow" loading="lazy">
-          <img src="images/mangalsutra-1.webp" width="640" height="640" alt="Mangalsutra from the shop" loading="lazy">
-          <div class="glass caption">
-            <h3>Mangalsutra</h3>
-            <p>Black beads and gold, from light daily designs to long traditional ones.</p>
-            <a class="button" href="collections.html#mangalsutra">See mangalsutra</a>
-          </div>
+    <section class="types" aria-labelledby="types-title">
+      <h2 id="types-title">In the shop, every kind has its own section.</h2>
+      <ul>
+        <li class="type type-mangalsutra">
+          <a href="collections.html#mangalsutra">
+            <h3>Mangalsutra <span lang="mr">मंगळसूत्र</span></h3>
+            <img src="images/cut/mangalsutra.webp" width="1300" height="1219" alt="Two gold mangalsutra with black beads and stone set pendants" loading="lazy">
+          </a>
         </li>
-        <li class="sheet">
-          <img src="images/necklace-1.webp" width="640" height="640" alt="" class="glow" loading="lazy">
-          <img src="images/necklace-1.webp" width="640" height="640" alt="Necklaces from the shop" loading="lazy">
-          <div class="glass caption">
-            <h3>Necklaces</h3>
-            <p>Gold sets with coloured stones, and diamond necklaces for the big day.</p>
-            <a class="button" href="collections.html#necklaces">See necklaces</a>
-          </div>
+        <li class="type type-necklaces">
+          <a href="collections.html#necklaces">
+            <h3>Necklaces <span lang="mr">हार</span></h3>
+            <img src="images/cut/necklace-2.webp" width="960" height="883" alt="Gold necklace with a fan of gold drops and green stones" loading="lazy">
+          </a>
         </li>
-        <li class="sheet">
-          <img src="images/pendant-3.webp" width="640" height="640" alt="" class="glow" loading="lazy">
-          <img src="images/pendant-3.webp" width="640" height="640" alt="Pendants from the shop" loading="lazy">
-          <div class="glass caption">
-            <h3>Pendants</h3>
-            <p>Small pieces on fine chains, easy to wear every day.</p>
-            <a class="button" href="collections.html#pendants">See pendants</a>
-          </div>
+        <li class="type type-earrings">
+          <a href="collections.html#earrings">
+            <h3>Earrings <span lang="mr">कानातले</span></h3>
+            <img src="images/cut/earrings-2.webp" width="773" height="501" alt="Diamond earrings with a green stone in each" loading="lazy">
+          </a>
         </li>
-        <li class="sheet">
-          <img src="images/ring-1.webp" width="560" height="560" alt="" class="glow" loading="lazy">
-          <img src="images/ring-1.webp" width="560" height="560" alt="Rings from the shop" loading="lazy">
-          <div class="glass caption">
-            <h3>Rings</h3>
-            <p>Diamond rings with IGI certificates.</p>
-            <a class="button" href="collections.html#rings">See rings</a>
-          </div>
+        <li class="type type-rings">
+          <a href="collections.html#rings">
+            <h3>Rings <span lang="mr">अंगठी</span></h3>
+            <img src="images/cut/ring-1.webp" width="488" height="342" alt="Diamond ring with a flower setting" loading="lazy">
+          </a>
         </li>
-        <li class="sheet">
-          <img src="images/earrings-1.webp" width="640" height="640" alt="" class="glow" loading="lazy">
-          <img src="images/earrings-1.webp" width="640" height="640" alt="Earrings from the shop" loading="lazy">
-          <div class="glass caption">
-            <h3>Earrings</h3>
-            <p>Studs, crescents and long drops.</p>
-            <a class="button" href="collections.html#earrings">See earrings</a>
-          </div>
+        <li class="type type-bracelets">
+          <a href="collections.html#bracelets">
+            <h3>Bracelets <span lang="mr">ब्रेसलेट</span></h3>
+            <img src="images/cut/bracelet-1.webp" width="1123" height="372" alt="Broad gold bracelet with a leopard on the plate" loading="lazy">
+          </a>
         </li>
-        <li class="sheet">
-          <img src="images/bracelet-1.webp" width="640" height="640" alt="" class="glow" loading="lazy">
-          <img src="images/bracelet-1.webp" width="640" height="640" alt="Bracelets from the shop" loading="lazy">
-          <div class="glass caption">
-            <h3>Bracelets</h3>
-            <p>Broad gold bracelets with detailed work.</p>
-            <a class="button" href="collections.html#bracelets">See bracelets</a>
-          </div>
+        <li class="type type-pendants">
+          <a href="collections.html#pendants">
+            <h3>Pendants <span lang="mr">पेंडंट</span></h3>
+            <img src="images/cut/pendant-2.webp" width="420" height="1065" alt="Long gold pendant on a chain" loading="lazy">
+          </a>
         </li>
       </ul>
     </section>
 
-    <section class="wrap closer">
-      <div>
-        <h2>Look closer</h2>
-        <p class="lead">Good jewellery is in the small work. Move the glass over the earrings to see the beads, stones and enamel.</p>
-        <a class="button clear" href="collections.html#earrings">See earrings</a>
+    <section class="rate" id="rate" aria-labelledby="rate-title">
+      <div class="rate-head">
+        <h2 id="rate-title">Gold rate</h2>
+        <p>We post the rate on Instagram. This is from <time datetime="2026-12-22" data-rate-date>22 December 2026</time>, for 10 grams.<span data-rate-age></span></p>
       </div>
-      <div class="loupe-photo">
-        <img src="images/earrings-set.webp" width="720" height="900" alt="Gold earrings with red and green stones, lying on dark stone" loading="lazy">
-        <span class="loupe" aria-hidden="true"></span>
-      </div>
+      <dl class="rate-board">
+        <div><dt>24 carat <small>999</small></dt><dd data-rate="24">₹1,23,600</dd></div>
+        <div><dt>22 carat <small>916</small></dt><dd data-rate="22">₹1,13,700</dd></div>
+        <div><dt>18 carat <small>750</small></dt><dd data-rate="18">₹95,300</dd></div>
+      </dl>
+      <form class="sum" id="sum">
+        <p><label for="grams">A piece of</label> <span class="grams"><input id="grams" name="grams" type="number" inputmode="decimal" min="0.1" max="1000" step="0.1" value="10"> grams</span>
+        <label for="carat">in</label> <select id="carat" name="carat"><option value="24">24 carat</option><option value="22" selected>22 carat</option><option value="18">18 carat</option></select>
+        holds gold worth <output for="grams carat" id="worth">₹1,13,700</output></p>
+      </form>
+      <p class="small">Making charges, stones and GST are extra. <a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20what%20is%20today%27s%20gold%20rate%3F" target="_blank" rel="noopener">Ask for today's rate on WhatsApp</a></p>
     </section>
 
-    <section class="wrap visit">
-      <img src="images/shop-sign.webp" width="720" height="540" alt="The Kanchan Jewellers shop sign in Marathi, decorated with flowers" loading="lazy">
-      <div class="glass visit-text">
-        <h2>Visit the shop</h2>
-        <p>Shop no. 9/10, Channel Tower, Plot no. 75, Vashi Kopar Khairane Road, near Gulab Sons Dairy, Sector 18, Kopar Khairane, Navi Mumbai 400709</p>
-        <p>Call or WhatsApp us for today's opening hours.</p>
-        <p class="actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Kanchan+Jewellers+Sector+18+Kopar+Khairane+Navi+Mumbai+400709">Get directions</a> <a class="button clear" href="contact.html">Contact us</a></p>
+    <section class="customers" aria-labelledby="customers-title">
+      <div class="rail-head">
+        <h2 id="customers-title">Customers, in their own words</h2>
+        <div class="arrows"><button type="button" data-rail="-1" aria-label="Previous reels"><span></span></button><button type="button" data-rail="1" aria-label="More reels"><span></span></button></div>
+      </div>
+      <ul class="rail" tabindex="0" aria-label="Customer review reels, scroll sideways">
+        <li class="reel">
+          <a href="images/reels/happy-customer.mp4" data-video="images/reels/happy-customer.mp4">
+            <img src="images/reels/happy-customer.webp" width="540" height="960" alt="A customer in red talking about her purchase at the shop counter" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+            <h3>Happy customers</h3>
+          </a>
+          <p>At the counter, with the piece she chose.</p>
+        </li>
+        <li class="reel">
+          <a href="https://www.instagram.com/reel/DfelI3PRMis/" data-reel="DfelI3PRMis">
+            <img src="images/reels/DfelI3PRMis.webp" width="360" height="640" alt="A customer explaining why he trusts Kanchan Jewellers" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+            <h3><span lang="hi">भरोसा क्यों है</span>?</h3>
+          </a>
+          <p>Why he trusts the shop. In Hindi.</p>
+        </li>
+        <li class="reel">
+          <a href="https://www.instagram.com/reel/DfJlBK4N07C/" data-reel="DfJlBK4N07C">
+            <img src="images/reels/DfJlBK4N07C.webp" width="360" height="640" alt="A customer talking with a member of the shop staff" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+            <h3><span lang="hi">एक और</span> happy customer</h3>
+          </a>
+          <p>One more thank you, from October 2026.</p>
+        </li>
+        <li class="reel">
+          <a href="https://www.instagram.com/reel/DffmhTJxm42/" data-reel="DffmhTJxm42">
+            <img src="images/reels/DffmhTJxm42.webp" width="360" height="640" alt="The same customer continuing his story" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+            <h3>Bharose ki baat</h3>
+          </a>
+          <p>A word about trust. In Hindi.</p>
+        </li>
+        <li class="reel reel-end">
+          <p>Bought something from us?</p>
+          <a class="button" href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20would%20like%20to%20share%20a%20review%20of%20my%20purchase." target="_blank" rel="noopener">Send us your review</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="instagram" aria-labelledby="instagram-title">
+      <div class="instagram-head">
+        <h2 id="instagram-title">New pieces reach Instagram first.</h2>
+        <p>18,800 people follow the shop there. Tap a reel to watch it here.</p>
+        <a class="button" href="https://www.instagram.com/kanchanjewellers_koparkhairane/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg> Follow the shop</a>
+      </div>
+      <ul class="reels">
+        <li class="reel">
+          <a href="https://www.instagram.com/reel/DfeBvo_NTD7/" data-reel="DfeBvo_NTD7">
+            <img src="images/reels/DfeBvo_NTD7.webp" width="360" height="640" alt="Broad gold bangles with flower work" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+            <h3>Gold bangles</h3>
+          </a>
+          <p>Broad kada with flower work</p>
+        </li>
+        <li class="reel">
+          <a href="https://www.instagram.com/reel/DfX7qyiRy1U/" data-reel="DfX7qyiRy1U">
+            <img src="images/reels/DfX7qyiRy1U.webp" width="360" height="640" alt="Gold choker and long necklace on a stand" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+            <h3>Gold sets</h3>
+          </a>
+          <p>Choker and long haar</p>
+        </li>
+        <li class="reel">
+          <a href="https://www.instagram.com/reel/DfeBVG7tWXP/" data-reel="DfeBVG7tWXP">
+            <img src="images/reels/DfeBVG7tWXP.webp" width="360" height="640" alt="Silver elephant" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+            <h3>Silver</h3>
+          </a>
+          <p>Idols and gifts</p>
+        </li>
+        <li class="reel">
+          <a href="https://www.instagram.com/reel/DfJZjzQNm4d/" data-reel="DfJZjzQNm4d">
+            <img src="images/reels/DfJZjzQNm4d.webp" width="360" height="640" alt="Silver anklet with pink flower and green stone" loading="lazy">
+            <span class="play" aria-hidden="true"></span>
+            <h3>Silver payal</h3>
+          </a>
+          <p>Antique finish, 92.5 silver</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <video muted loop playsinline preload="none" poster="images/shop-night.webp" data-loop aria-label="The lit corner shop with its Marathi sign at night"><source src="images/shop-night.mp4" type="video/mp4"></video>
+      <button class="film-button" type="button">Pause video</button>
+      <div class="visit-text">
+        <h2 id="visit-title">Look for the lit sign on the corner.</h2>
+        <p>Shop no. 9/10, Channel Tower, Sector 18, near Gulab Sons Dairy, Kopar Khairane.</p>
+        <p class="actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Kanchan+Jewellers+Sector+18+Kopar+Khairane+Navi+Mumbai+400709" target="_blank" rel="noopener">Get directions</a> <a class="text-link" href="tel:+917877341102">Call +91 78773 41102</a></p>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
+    <p class="footer-name"><span lang="mr">कंचन ज्वेलर्स</span></p>
     <div>
-      <p class="name">Kanchan Jewellers</p>
-      <p>Shop no. 9/10, Channel Tower, Plot no. 75, <br>Vashi Kopar Khairane Road, near Gulab Sons Dairy, <br>Sector 18, Kopar Khairane, Navi Mumbai 400709</p>
-    </div>
-    <div>
-      <h2>Call us</h2>
-      <p><a href="tel:+917877341102">+91 78773 41102</a><br class="keep"><a href="tel:+918779413769">+91 87794 13769</a></p>
-    </div>
-    <div>
-      <h2>Follow us</h2>
-      <p><a href="https://www.instagram.com/kanchanjewellers_koparkhairane/">Instagram</a></p>
+      <p>Shop no. 9/10, Channel Tower, Plot no. 75,<br>Vashi Kopar Khairane Road, near Gulab Sons Dairy,<br>Sector 18, Kopar Khairane, Navi Mumbai 400709</p>
+      <p><a href="tel:+917877341102">+91 78773 41102</a><br><a href="tel:+918779413769">+91 87794 13769</a></p>
+      <p><a href="https://www.instagram.com/kanchanjewellers_koparkhairane/">Instagram</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Kanchan+Jewellers+Sector+18+Kopar+Khairane+Navi+Mumbai+400709">Google Maps</a></p>
     </div>
   </footer>
+
+  <div class="ask">
+    <div class="ask-panel" id="ask-panel" hidden>
+      <p>What would you like to ask?</p>
+      <ul>
+      <li><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20what%20is%20today%27s%20gold%20rate%3F" target="_blank" rel="noopener">Today's gold rate</a></li>
+      <li><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20are%20you%20open%20today%2C%20and%20until%20what%20time%3F" target="_blank" rel="noopener">If the shop is open</a></li>
+      <li><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20am%20looking%20for%20a%20piece%20of%20jewellery.%20Can%20you%20help%20me%3F" target="_blank" rel="noopener">A piece of jewellery</a></li>
+      <li><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C" target="_blank" rel="noopener">Something else</a></li>
+      </ul>
+    </div>
+    <a class="ask-button" href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp us</span></a>
+  </div>
+
+  <dialog class="player" aria-label="Video">
+    <button class="close" type="button">Close</button>
+    <div class="player-frame"></div>
+    <a class="player-link" href="https://www.instagram.com/kanchanjewellers_koparkhairane/" target="_blank" rel="noopener">Open this reel on Instagram</a>
+  </dialog>
 </body>
 </html>

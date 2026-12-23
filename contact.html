@@ -4,77 +4,100 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Kanchan Jewellers</title>
-  <meta name="description" content="Send an enquiry to Kanchan Jewellers in Navi Mumbai, or find the address and opening hours.">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600&display=swap">
+  <meta name="description" content="Message Kanchan Jewellers on WhatsApp, call, or find the shop in Sector 18, Kopar Khairane, Navi Mumbai.">
+  <meta property="og:title" content="Contact | Kanchan Jewellers">
+  <meta property="og:description" content="Message Kanchan Jewellers on WhatsApp, call, or find the shop in Sector 18, Kopar Khairane, Navi Mumbai.">
+  <meta property="og:image" content="https://parvv0702.github.io/kanchan-jewellers/images/share.jpg">
+  <meta name="theme-color" content="#a3131f">
   <link rel="icon" href="images/logo.webp">
+  <link rel="preload" href="fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <meta name="theme-color" content="#17181a">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="plain">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header glass">
-    <a class="name" href="index.html"><img src="images/logo.webp" width="240" height="240" alt="">Kanchan Jewellers</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="images/logo.webp" width="240" height="240" alt="">Kanchan Jewellers</a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Main">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About us</a></li>
-        <li><a href="collections.html">Collections</a></li>
+        <li class="home-link"><a href="index.html">Home</a></li>
+        <li><a href="collections.html">Jewellery</a></li>
+        <li><a href="index.html#rate">Gold rate</a></li>
+        <li><a href="about.html">The shop</a></li>
         <li><a href="contact.html" aria-current="page">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <section class="wrap contact top">
-      <div>
-        <h1>Contact us</h1>
-        <p class="lead">Tell us what you are looking for. The form opens WhatsApp with your message ready to send.</p>
-        <dl>
-          <dt>Shop</dt><dd>Shop no. 9/10, Channel Tower, Plot no. 75, <br>Vashi Kopar Khairane Road, near Gulab Sons Dairy, <br>Sector 18, Kopar Khairane, Navi Mumbai 400709<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Kanchan+Jewellers+Sector+18+Kopar+Khairane+Navi+Mumbai+400709">Open in Google Maps</a></dd>
-          <dt>Phone</dt><dd><a href="tel:+917877341102">+91 78773 41102</a><br class="keep"><a href="tel:+918779413769">+91 87794 13769</a></dd>
-          <dt>Hours</dt><dd>Please call or WhatsApp for today's opening hours.</dd>
-          <dt>Instagram</dt><dd><a href="https://www.instagram.com/kanchanjewellers_koparkhairane/">@kanchanjewellers_koparkhairane</a></dd>
-        </dl>
-      </div>
-      <form id="enquiry" class="slip glass">
+    <section class="page-head">
+      <h1>Contact</h1>
+      <p>Write here and it opens in WhatsApp, ready to send. Or call, or just come in.</p>
+    </section>
+    <section class="contact">
+      <form id="enquiry">
         <label for="name">Your name</label>
         <input id="name" name="name" autocomplete="name" required>
         <label for="looking">What are you looking for?</label>
         <select id="looking" name="looking">
-          <option>Just looking</option>
-          <option>Mangalsutra</option>
-          <option>Necklaces</option>
-          <option>Pendants</option>
-          <option>Rings</option>
-          <option>Earrings</option>
-          <option>Bracelets</option>
-          <option>Chains</option>
-          <option>Silver jewellery</option>
-          <option>Something else</option>
+            <option>Just looking</option>
+            <option>Mangalsutra</option>
+            <option>Necklaces</option>
+            <option>Earrings</option>
+            <option>Rings</option>
+            <option>Bracelets</option>
+            <option>Pendants</option>
+            <option>Bangles</option>
+            <option>Chains</option>
+            <option>Silver</option>
+            <option>Something else</option>
         </select>
         <label for="message">Message</label>
-        <textarea id="message" name="message" rows="5" required></textarea>
-        <button class="button" type="submit">Open WhatsApp</button>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <button class="button" type="submit">Open in WhatsApp</button>
         <p id="form-note" role="status"></p>
       </form>
+      <div class="details">
+        <h2>Call</h2>
+        <p class="phone"><a href="tel:+917877341102">78773 41102</a><br><a href="tel:+918779413769">87794 13769</a></p>
+        <h2>Come in</h2>
+        <address>Shop no. 9/10, Channel Tower, Plot no. 75, Vashi Kopar Khairane Road, near Gulab Sons Dairy, Sector 18, Kopar Khairane, Navi Mumbai 400709</address>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Kanchan+Jewellers+Sector+18+Kopar+Khairane+Navi+Mumbai+400709" target="_blank" rel="noopener">Open in Google Maps</a></p>
+        <p><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20are%20you%20open%20today%2C%20and%20until%20what%20time%3F" target="_blank" rel="noopener">Ask if we are open now</a></p>
+        <h2>Follow</h2>
+        <p><a href="https://www.instagram.com/kanchanjewellers_koparkhairane/" target="_blank" rel="noopener">@kanchanjewellers_&#8203;koparkhairane</a></p>
+      </div>
     </section>
+    <img class="full night" src="images/shop-night.webp" width="1280" height="658" alt="The corner shop at night with its lit Marathi sign" loading="lazy">
   </main>
 
-  <footer>
+  <footer class="site-footer">
+    <p class="footer-name"><span lang="mr">कंचन ज्वेलर्स</span></p>
     <div>
-      <p class="name">Kanchan Jewellers</p>
-      <p>Shop no. 9/10, Channel Tower, Plot no. 75, <br>Vashi Kopar Khairane Road, near Gulab Sons Dairy, <br>Sector 18, Kopar Khairane, Navi Mumbai 400709</p>
-    </div>
-    <div>
-      <h2>Call us</h2>
-      <p><a href="tel:+917877341102">+91 78773 41102</a><br class="keep"><a href="tel:+918779413769">+91 87794 13769</a></p>
-    </div>
-    <div>
-      <h2>Follow us</h2>
-      <p><a href="https://www.instagram.com/kanchanjewellers_koparkhairane/">Instagram</a></p>
+      <p>Shop no. 9/10, Channel Tower, Plot no. 75,<br>Vashi Kopar Khairane Road, near Gulab Sons Dairy,<br>Sector 18, Kopar Khairane, Navi Mumbai 400709</p>
+      <p><a href="tel:+917877341102">+91 78773 41102</a><br><a href="tel:+918779413769">+91 87794 13769</a></p>
+      <p><a href="https://www.instagram.com/kanchanjewellers_koparkhairane/">Instagram</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Kanchan+Jewellers+Sector+18+Kopar+Khairane+Navi+Mumbai+400709">Google Maps</a></p>
     </div>
   </footer>
+
+  <div class="ask">
+    <div class="ask-panel" id="ask-panel" hidden>
+      <p>What would you like to ask?</p>
+      <ul>
+      <li><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20what%20is%20today%27s%20gold%20rate%3F" target="_blank" rel="noopener">Today's gold rate</a></li>
+      <li><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20are%20you%20open%20today%2C%20and%20until%20what%20time%3F" target="_blank" rel="noopener">If the shop is open</a></li>
+      <li><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C%20I%20am%20looking%20for%20a%20piece%20of%20jewellery.%20Can%20you%20help%20me%3F" target="_blank" rel="noopener">A piece of jewellery</a></li>
+      <li><a href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C" target="_blank" rel="noopener">Something else</a></li>
+      </ul>
+    </div>
+    <a class="ask-button" href="https://wa.me/917877341102?text=Hello%20Kanchan%20Jewellers%2C" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp us</span></a>
+  </div>
+
+  <dialog class="player" aria-label="Video">
+    <button class="close" type="button">Close</button>
+    <div class="player-frame"></div>
+    <a class="player-link" href="https://www.instagram.com/kanchanjewellers_koparkhairane/" target="_blank" rel="noopener">Open this reel on Instagram</a>
+  </dialog>
 </body>
 </html>
